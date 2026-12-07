@@ -5,6 +5,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fff3e0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <title>Khatri Bandhu Sus Road – Follow & Review</title>
 <style>
 /* Plan: one-screen mobile card stack; cream + mango + pista on deep cocoa; big tap targets; EN/MR/HI toggle */
@@ -37,18 +39,15 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:46px;height:4px;bor
   <button type="button" data-l="mr" aria-pressed="false">मराठी</button>
   <button type="button" data-l="hi" aria-pressed="false">हिंदी</button>
 </div>
-<header class="hero">
-  <h1 data-t="brand">Khatri Bandhu</h1>
-  <p data-t="tag">Pot Ice Cream &amp; Mastani · Sus Road, Pune</p>
-</header>
+<header class="hero2"><img src="head.webp" alt=""><div class="brand"><img class="logo" src="logo.webp" alt="Khatri Bandhu"><span class="pill">Sus Road, Pune</span></div></header>
 <div class="special" id="special"></div>
 
 <style>
 .ig{background:linear-gradient(90deg,#f59e0b,#e1306c 55%,#833ab4);color:#fff}
 .sub{color:var(--mute);font-size:13px;text-align:center;margin-top:8px}
 </style>
-<section class="card">
-  <a class="btn ig" href="https://www.instagram.com/khatribandhu_susroad" target="_blank" rel="noopener" data-t="ig">Follow us on Instagram</a>
+<section class="card bare">
+  <a class="btn ig arrow" href="https://www.instagram.com/khatribandhu_susroad" target="_blank" rel="noopener" data-t="ig">Follow us on Instagram</a>
   <p class="sub">@khatribandhu_susroad</p>
 </section>
 
@@ -66,7 +65,8 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
 .note{color:var(--mute);font-size:13px;margin-top:10px}
 #toast{min-height:20px;font-size:13px;font-weight:600;color:var(--pista);margin-top:8px;text-align:center}
 </style>
-<section class="card">
+<section class="card has-corner">
+  <img class="corner-art" src="corner.webp" alt="">
   <h2 data-t="h2">Tell Google how it was</h2>
   <p class="note" style="margin-top:4px" data-t="intro">Tap what's true for you. We'll put it into words; change anything you like.</p>
 
@@ -80,7 +80,7 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
   <textarea id="draft"></textarea>
   <div class="row">
     <button type="button" class="btn ghost" id="shuffle" data-t="reword">Reword</button>
-    <a class="btn go" id="go" aria-disabled="true" target="_blank" rel="noopener" data-t="go"
+    <a class="btn go arrow" id="go" aria-disabled="true" target="_blank" rel="noopener" data-t="go"
        href="https://search.google.com/local/writereview?placeid=ChIJV3dXCUm_wjsR_4mWellHnP4">Copy &amp; open Google</a>
   </div>
   <div id="toast" role="status"></div>
@@ -105,10 +105,10 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
 .outline{background:transparent;border:1.5px solid var(--line);color:var(--ink);margin-top:8px}
 #orderCard{display:none}
 </style>
+<img class="divi" src="divider.webp" alt="">
 <section class="card" id="gameCard">
-  <div class="g-tag" data-g="tag">Stuck in the queue? Play till you reach the counter.</div>
-  <h2 data-g="title">Scoop Stack</h2>
-  <p class="note" style="margin-top:4px" data-g="intro">Tap to drop each scoop. Build the tallest stack.</p>
+  <div class="g-head"><img src="cone.webp" alt=""><div><h2 class="gt" data-g="title">Scoop Stack</h2><div class="g-tag" data-g="tag">Stuck in the queue? Play till you reach the counter.</div></div></div>
+  <p class="note" style="text-align:center" data-g="intro">Tap to drop each scoop. Build the tallest stack.</p>
   <div class="g-bar"><span><span data-g="score">Scoops</span>: <b id="gScore">0</b></span><span id="gLives"></span><span><span data-g="best">Best</span>: <b id="gBest">0</b></span></div>
   <div class="g-wrap"><canvas id="game" width="720" height="960"></canvas>
     <div class="g-over" id="gOver"><div id="gMsg"></div><button type="button" class="btn go" id="gStart">Start</button>
@@ -122,34 +122,69 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
 #fAfter{display:none}
 </style>
 <section class="card" id="frameCard">
-  <h2 data-p="title">Photo frame</h2>
-  <p class="note" style="margin-top:4px" data-p="intro">Snap your Mastani or a selfie. We add the Khatri Bandhu frame, you post it.</p>
-  <label class="btn ig f-pick"><span id="fPickTxt" data-p="pick">Take or choose a photo</span><input type="file" id="fFile" accept="image/*"></label>
+  <div class="f-head"><img src="polaroid.webp" alt=""><div><h2 data-p="title">Photo frame</h2><p class="note" style="margin-top:2px" data-p="intro">Snap your Mastani or a selfie. We add the Khatri Bandhu frame, you post it.</p></div></div>
+  <label class="btn go arrow f-pick"><span id="fPickTxt" data-p="pick">Take or choose a photo</span><input type="file" id="fFile" accept="image/*"></label>
   <img id="fOut" alt="">
   <div id="fAfter"><button type="button" class="btn go" id="fShare" style="margin-top:12px" data-p="share">Share to Instagram</button>
     <p class="note" data-p="tip">In Instagram, add the @khatribandhu_susroad mention sticker so we can reshare you.</p><p class="note" id="fHint" style="display:none;font-weight:700" data-p="hint"></p></div>
 </section>
 
 
-<section class="card">
-  <h2 data-x="waTitle">Party packs and bulk orders</h2>
-  <p class="note" style="margin-top:4px" data-x="waIntro">Birthdays, functions, office treats. Ask us on WhatsApp.</p>
-  <a class="btn wa" id="waBtn" style="margin-top:12px" target="_blank" rel="noopener" data-x="waBtn">Chat on WhatsApp</a>
+<section class="card bare">
+  <div class="duo"><a class="btn wa" id="waBtn" target="_blank" rel="noopener" data-x="waBtn">Chat on WhatsApp</a>
+  <a class="btn zo" id="zBtn" target="_blank" rel="noopener">Order on Zomato</a>
+  <a class="btn zo" id="sBtn" target="_blank" rel="noopener">Order on Swiggy</a></div>
+  <p class="note" style="text-align:center" data-x="waIntro">Birthdays, functions, office treats. Ask us on WhatsApp.</p>
 </section>
 
-<section class="card" id="orderCard">
-  <h2 data-x="ordTitle">Order from home</h2>
-  <a class="btn outline" id="zBtn" target="_blank" rel="noopener">Order on Zomato</a>
-  <a class="btn outline" id="sBtn" target="_blank" rel="noopener">Order on Swiggy</a>
-</section>
-
+<img class="divi" src="divider.webp" alt="">
 <section class="card">
   <h2 data-x="fbTitle">Tell the owner</h2>
   <p class="note" style="margin-top:4px" data-x="fbIntro">Something we should fix or keep doing? This goes privately to the owner, not online.</p>
   <textarea id="fb" style="min-height:90px"></textarea>
-  <a class="btn outline go" id="fbBtn" aria-disabled="true" target="_blank" rel="noopener" data-x="fbBtn">Send privately on WhatsApp</a>
+  <a class="btn go" id="fbBtn" aria-disabled="true" target="_blank" rel="noopener" data-x="fbBtn">Send privately on WhatsApp</a>
 </section>
 
+<style id="theme">
+body{font-family:"Baloo 2",system-ui,-apple-system,sans-serif;font-size:17px;background:linear-gradient(#fff6e6,#ffe7c4) fixed}
+main{max-width:460px;padding:0 14px 0}
+.lang{gap:10px;padding-top:4px}
+.lang button{font:inherit;font-weight:700;font-size:17px;padding:5px 22px;border:2px solid var(--gold);background:#fff6df;color:var(--ink);box-shadow:0 2px 0 #c9962b}
+.lang button[data-l=mr]{background:#dcedb0}.lang button[data-l=hi]{background:#fbd0d6}
+.lang button[aria-pressed="true"]{background:#6b2710;color:#fff6df;border-color:#6b2710;box-shadow:none}
+.hero2{position:relative;margin:0 -14px}.hero2 img{display:block;width:100%}
+.hero2 .brand{position:absolute;left:26%;width:50%;top:4%;height:92%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.hero2 .logo{width:auto;max-width:100%;max-height:74%}
+.pill{background:#6b2710;color:#fff6df;font-weight:700;font-size:14px;line-height:1;padding:6px 14px 4px;border-radius:999px;white-space:nowrap}
+.divi{display:block;width:66%;margin:16px auto -2px}
+.has-corner{position:relative;padding-top:44px}.corner-art{position:absolute;left:-12px;top:-16px;width:94px;pointer-events:none}
+.hero2 h1{font-size:clamp(20px,6.3vw,29px);font-weight:800;color:#7a2e12;line-height:1}
+.card{border:2px solid var(--gold);border-radius:26px;background:linear-gradient(#fffaf0,#fff0d6);box-shadow:0 3px 0 #e7c777,0 8px 18px rgba(120,70,20,.10);padding:18px 16px}
+.card.bare{background:none;border:0;box-shadow:none;padding:0}
+h2{font-size:25px;font-weight:800;color:#6b2710;text-align:center;line-height:1.15;padding-bottom:0}h2::after{display:none}
+.note{font-size:15px;line-height:1.35}
+.step{font-size:16px;color:#6b2710;text-align:center;letter-spacing:0;margin:14px 0 8px}
+.btn{font:inherit;border-radius:999px;font-size:19px;font-weight:700;padding:12px 18px;border:2px solid var(--gold);box-shadow:0 3px 0 #b8862a;line-height:1.2}
+.go{background:linear-gradient(#8a3a17,#5a200b);color:#fff6df}
+.ig{background:linear-gradient(90deg,#7b2ff7,#e1306c 52%,#f77737);color:#fff;font-size:21px;padding:15px 18px}
+.wa{background:linear-gradient(#35c15a,#14963a);color:#fff}.zo{background:linear-gradient(#f0424f,#c81827);color:#fff}
+.arrow::after{content:"\203A";display:inline-block;margin-left:10px;font-size:26px;line-height:0;transform:translateY(2px)}
+.sub{font-size:15px}
+.chips{justify-content:center}
+.chips button{font:inherit;font-weight:600;font-size:16px;border:2px solid #e3c27a;border-radius:16px;padding:8px 13px;box-shadow:0 2px 0 #e3c27a}
+.chips button:nth-child(5n+1){background:#ffe7a3}.chips button:nth-child(5n+2){background:#dcedb0}.chips button:nth-child(5n+3){background:#fbd0d6}.chips button:nth-child(5n+4){background:#f1cdb0}.chips button:nth-child(5n){background:#fff3da}
+.chips button[aria-pressed="true"]{background:#6b2710;border-color:#6b2710;color:#fff6df;box-shadow:none}
+textarea{border:2px solid #e3c27a;border-radius:16px;background:#fffdf8}
+.ghost,.outline{background:#fff6df;color:#6b2710;border:2px solid var(--gold)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.duo .btn{font-size:17px;padding:13px 8px;display:flex;align-items:center;justify-content:center}
+.g-head,.f-head{display:flex;align-items:center;gap:12px}
+.g-head img{width:74px;border-radius:16px;border:2px solid #e3c27a}.f-head img{width:112px;border-radius:16px;border:2px solid #e3c27a}
+.g-head h2,.f-head h2{text-align:left}
+h2.gt{display:inline-block;background:#6b2710;color:#ffcf3f;font-style:italic;padding:2px 16px 0;border-radius:14px 22px 14px 22px;transform:rotate(-3deg);font-size:28px}
+.g-tag{display:block;background:none;color:#6b2710;font-size:15px;font-weight:600;padding:0;margin:8px 0 0;line-height:1.25}
+#game{border:2px solid #e3c27a}
+.foot-art{border:0;border-radius:0;margin:10px -14px 0;width:calc(100% + 28px);max-width:none;display:block}
+</style>
 <img class="foot-art" src="foot.webp" alt="">
 
 </main>
@@ -263,30 +298,33 @@ mr:{tag:'रांगेत कंटाळा आलाय? काउंटर 
 hi:{tag:'लाइन में बोर हो रहे हैं? काउंटर आने तक गेम खेलें।',title:'स्कूप स्टैक',intro:'टैप करके स्कूप गिराएं। सबसे ऊंचा स्टैक बनाएं।',score:'स्कूप',best:'बेस्ट',start:'शुरू करें',again:'फिर खेलें',over:'स्टैक खत्म',share:'मेरा स्कोर शेयर करें',card:'मैंने लगाए',unit:'स्कूप',perfect:'परफेक्ट!',hint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।'}
 };
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const FL=[['Mango','#f8b133'],['Pista','#9ccc65'],['Strawberry','#f48fb1'],['Sitaphal','#f6edd5'],['Gulkand','#e57399'],['Anjir','#b784a7'],['Choco Chips','#8d5a3b'],['Jambhul','#8e6bd1'],['Kesar','#ffcf70'],['Mawa','#ead7ae']];
-const cv=$('#game'), cx=cv.getContext('2d'), GW=360, GH=480, R=30, GAP=R*1.2, POT=GH-78;
+const FL=[['Mango','#f8b133'],['Pista','#9ccc65'],['Strawberry','#f48fb1'],['Chocolate','#8d5a3b'],['Sitaphal','#f6edd5'],['Vanilla','#fff1c9'],['Gulkand','#e57399'],['Butterscotch','#e8b56a']];
+const SP=FL.map((f,i)=>{ const m=new Image(); m.src='s'+i+'.webp'; return m; }), POTI=new Image(); POTI.src='pot.webp';
+const cv=$('#game'), cx=cv.getContext('2d'), GW=360, GH=480, R=30, GAP=R*1.05, POT=GH-100;
 cx.scale(cv.width/GW,cv.height/GH);
 let stack=[],fall=null,cur=null,gScore=0,gBest=0,lives=3,cam=0,t0=0,tm=0,playing=false,played=false,flash=0,raf=0;
 try{ gBest=+localStorage.getItem('kbStackBest')||0; }catch(e){}
 function shade(h,k){ const n=parseInt(h.slice(1),16); let r=n>>16,g=n>>8&255,b=n&255; r=Math.min(255,Math.max(0,r+k)); g=Math.min(255,Math.max(0,g+k)); b=Math.min(255,Math.max(0,b+k)); return 'rgb('+r+','+g+','+b+')'; }
-function scoop(x,y,c){
+function scoop(x,y,c,i){
+  const m=SP[i]; if(m&&m.complete&&m.naturalWidth){ const w=R*2.7, h=w*m.naturalHeight/m.naturalWidth; cx.drawImage(m,x-w/2,y-h*0.56,w,h); return; }
   cx.fillStyle=shade(c,-28); cx.beginPath(); cx.ellipse(x,y+R*0.62,R*1.06,R*0.36,0,0,7); cx.fill();
   cx.fillStyle=c; cx.beginPath(); cx.arc(x,y,R,0,7); cx.fill();
   cx.fillStyle=shade(c,38); cx.beginPath(); cx.ellipse(x-R*0.34,y-R*0.42,R*0.34,R*0.2,-0.5,0,7); cx.fill();
 }
-function topY(n){ return POT-R*0.75-n*GAP+cam; }
+function topY(n){ return POT-R*1.25-n*GAP+cam; }
 function draw(){
   const g=cx.createLinearGradient(0,0,0,GH); g.addColorStop(0,'#fff6e3'); g.addColorStop(1,'#ffd9a8'); cx.fillStyle=g; cx.fillRect(0,0,GW,GH);
   cx.fillStyle='rgba(255,255,255,.55)'; [[60,90,26],[300,150,34],[110,250,18],[280,330,22]].forEach(b=>{ cx.beginPath(); cx.arc(b[0],(b[1]+cam*0.4)%GH,b[2],0,7); cx.fill(); });
-  const py=POT+cam; cx.fillStyle='#8a4a22'; cx.fillRect(0,py+62,GW,GH);
+  const py=POT+cam; cx.fillStyle='#e7c28c'; cx.fillRect(0,py+78,GW,GH);
+  if(POTI.complete&&POTI.naturalWidth){ const w=170, h=w*POTI.naturalHeight/POTI.naturalWidth; cx.drawImage(POTI,GW/2-w/2,py-52,w,h); } else {
   cx.fillStyle='#c8733a'; cx.beginPath(); cx.moveTo(GW/2-52,py); cx.lineTo(GW/2+52,py); cx.quadraticCurveTo(GW/2+46,py+62,GW/2+26,py+64); cx.lineTo(GW/2-26,py+64); cx.quadraticCurveTo(GW/2-46,py+62,GW/2-52,py); cx.fill();
-  cx.fillStyle='#e59a5f'; cx.beginPath(); cx.roundRect(GW/2-58,py-8,116,14,7); cx.fill();
-  stack.forEach((s,i)=>scoop(s.x,topY(i),s.c));
-  if(fall) scoop(fall.x,fall.y,fall.c);
-  if(cur&&!fall&&playing){ scoop(cur.x,58,cur.c); cx.fillStyle='#3a2114'; cx.font='700 15px system-ui,sans-serif'; cx.textAlign='center'; cx.fillText(cur.n,GW/2,20); }
+  cx.fillStyle='#e59a5f'; cx.beginPath(); cx.roundRect(GW/2-58,py-8,116,14,7); cx.fill(); }
+  stack.forEach((s,i)=>scoop(s.x,topY(i),s.c,s.i));
+  if(fall) scoop(fall.x,fall.y,fall.c,fall.i);
+  if(cur&&!fall&&playing){ scoop(cur.x,62,cur.c,cur.i); cx.fillStyle='#3a2114'; cx.font='700 15px system-ui,sans-serif'; cx.textAlign='center'; cx.fillText(cur.n,GW/2,20); }
   if(flash>0){ cx.globalAlpha=Math.min(1,flash*2); cx.fillStyle='#e07b00'; cx.font='800 30px system-ui,sans-serif'; cx.textAlign='center'; cx.fillText(G[lang].perfect,GW/2,150); cx.globalAlpha=1; }
 }
-function next(){ const f=pick(FL); cur={x:GW/2,n:f[0],c:f[1]}; t0=tm; }
+function next(){ const i=Math.floor(Math.random()*FL.length), f=FL[i]; cur={x:GW/2,n:f[0],c:f[1],i}; t0=tm; }
 function hud(){ $('#gScore').textContent=gScore; $('#gLives').textContent='●'.repeat(lives)+'○'.repeat(3-lives); }
 function frame(ts){
   const now=ts/1000, dt=Math.min(0.05,now-(tm||now)); tm=now; if(!playing) return;
@@ -296,7 +334,7 @@ function frame(ts){
     fall.y+=640*dt; const ty=topY(stack.length), tx=stack.length?stack[stack.length-1].x:GW/2, tol=stack.length?R*1.05:44;
     if(!fall.miss&&fall.y>=ty){
       const d=fall.x-tx;
-      if(Math.abs(d)<=tol){ const perfect=Math.abs(d)<6; stack.push({x:perfect?tx:fall.x,c:fall.c}); gScore+=perfect?2:1; if(perfect) flash=0.8; fall=null; next(); hud(); }
+      if(Math.abs(d)<=tol){ const perfect=Math.abs(d)<6; stack.push({x:perfect?tx:fall.x,c:fall.c,i:fall.i}); gScore+=perfect?2:1; if(perfect) flash=0.8; fall=null; next(); hud(); }
       else fall.miss=true;
     }
     if(fall&&fall.y>GH+R){ fall=null; lives--; hud(); if(lives<=0){ end(); return; } next(); }
@@ -307,7 +345,7 @@ function start(){
   stack=[]; fall=null; gScore=0; lives=3; cam=0; flash=0; playing=true; played=true; tm=0; next(); t0=performance.now()/1000; hud();
   $('#gOver').style.display='none'; cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
 }
-function drop(){ if(!playing||fall||!cur) return; fall={x:cur.x,y:58,c:cur.c}; }
+function drop(){ if(!playing||fall||!cur) return; fall={x:cur.x,y:62,c:cur.c,i:cur.i}; }
 function scoreCard(){
   const c=document.createElement('canvas'), W=c.width=720, H=c.height=900, k=c.getContext('2d'), g=G[lang];
   k.fillStyle='#fff3d6'; k.fillRect(0,0,W,H); k.fillStyle='#3a2114'; k.fillRect(0,0,W,150);
@@ -347,7 +385,7 @@ hi:{title:'फोटो फ्रेम',intro:'अपनी मस्तान�
 };
 let fCv=null;
 function renderFrame(){ const p=P[lang]; document.querySelectorAll('[data-p]').forEach(e=>e.textContent=p[e.dataset.p]); if(fCv) $('#fPickTxt').textContent=p.again; }
-const FR=new Image(); FR.src='frame.webp';
+const FR=new Image(); FR.src='frame.webp'; const LG=new Image(); LG.src='logo.webp';
 function buildFrame(img){
   const c=document.createElement('canvas'), W=c.width=1080, H=c.height=1920, k=c.getContext('2d');
   k.fillStyle='#fff3e0'; k.fillRect(0,0,W,H);
@@ -355,8 +393,9 @@ function buildFrame(img){
   k.save(); k.beginPath(); k.rect(X0,Y0,BW,BH); k.clip(); k.drawImage(img,X0+(BW-w)/2,Y0+(BH-h)/2,w,h); k.restore();
   if(FR.complete&&FR.naturalWidth){ k.drawImage(FR,0,0,W,H); }
   else{ k.strokeStyle='#f59e0b'; k.lineWidth=14; k.strokeRect(X0,Y0,BW,BH); k.textAlign='center'; k.fillStyle='#2a1608'; k.font='800 56px system-ui,sans-serif'; k.fillText('@khatribandhu_susroad',W/2,H-176); }
-  k.textAlign='center'; k.fillStyle='#3a2114'; k.font='800 62px system-ui,sans-serif'; k.fillText('KHATRI BANDHU',W/2,150);
-  k.fillStyle='#b5651d'; k.font='700 34px system-ui,sans-serif'; k.fillText('Sus Road, Pune',W/2,205);
+  if(LG.complete&&LG.naturalWidth){ const lh=215, lw=lh*LG.naturalWidth/LG.naturalHeight; k.drawImage(LG,(W-lw)/2,36,lw,lh); }
+  else{ k.textAlign='center'; k.fillStyle='#3a2114'; k.font='800 62px system-ui,sans-serif'; k.fillText('KHATRI BANDHU',W/2,150); }
+  k.textAlign='center'; k.fillStyle='#b5651d'; k.font='700 30px system-ui,sans-serif'; k.fillText('Sus Road, Pune',W/2,284);
   return c;
 }
 $('#fFile').addEventListener('change',e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return;
@@ -373,9 +412,8 @@ function renderExtra(){
   document.querySelectorAll('[data-x]').forEach(e=>e.textContent=x[e.dataset.x]);
   const sp=$('#special'); sp.textContent=SPECIAL[lang]||SPECIAL.en; sp.style.display=sp.textContent?'block':'none';
   $('#waBtn').href=wa(x.waMsg); $('#fb').placeholder=x.fbPh; fbSync();
-  $('#zBtn').href=ORDER.zomato; $('#zBtn').style.display=ORDER.zomato?'block':'none';
-  $('#sBtn').href=ORDER.swiggy; $('#sBtn').style.display=ORDER.swiggy?'block':'none';
-  $('#orderCard').style.display=(ORDER.zomato||ORDER.swiggy)?'block':'none';
+  $('#zBtn').href=ORDER.zomato; $('#zBtn').style.display=ORDER.zomato?'':'none';
+  $('#sBtn').href=ORDER.swiggy; $('#sBtn').style.display=ORDER.swiggy?'':'none';
   renderGame(); renderFrame();
 }
 $('#fb').addEventListener('input',fbSync);
