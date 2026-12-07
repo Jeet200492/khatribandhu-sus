@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khatri Bandhu Sus Road – Follow & Review</title>
+<style>
+/* Plan: one-screen mobile card stack; cream + mango + pista on deep cocoa; big tap targets; EN/MR/HI toggle */
+:root{--bg:#fff7ea;--card:#ffffff;--ink:#3a2114;--mute:#7a5f50;--mango:#f59e0b;--pista:#5f8f3e;--line:#ecdcc4;--chip:#fff1d6}
+@media (prefers-color-scheme:dark){:root{--bg:#1e140e;--card:#2a1c14;--ink:#fbeedd;--mute:#c9b09d;--mango:#f8b133;--pista:#8fc06a;--line:#4a3426;--chip:#3a281c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+main{max-width:460px;margin:0 auto;padding:16px 16px 40px}
+h1,h2,p{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:15px;border-radius:14px;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.lang{display:flex;justify-content:center;gap:6px}
+.lang button{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.hero{text-align:center;padding:14px 0 4px}
+.hero .pot{font-size:44px;line-height:1}
+.hero h1{font-size:26px;margin-top:6px}
+.hero p{color:var(--mute);font-size:14px}
+</style>
+<div class="lang" id="lang" role="group" aria-label="Language">
+  <button type="button" data-l="en" aria-pressed="true">English</button>
+  <button type="button" data-l="mr" aria-pressed="false">मराठी</button>
+  <button type="button" data-l="hi" aria-pressed="false">हिंदी</button>
+</div>
+<header class="hero">
+  <div class="pot" aria-hidden="true">🍨</div>
+  <h1 data-t="brand">Khatri Bandhu</h1>
+  <p data-t="tag">Pot Ice Cream &amp; Mastani · Sus Road, Pune</p>
+</header>
+
+<style>
+.ig{background:linear-gradient(90deg,#f59e0b,#e1306c 55%,#833ab4);color:#fff}
+.sub{color:var(--mute);font-size:13px;text-align:center;margin-top:8px}
+</style>
+<section class="card">
+  <a class="btn ig" href="https://www.instagram.com/khatribandhu_susroad" target="_blank" rel="noopener" data-t="ig">Follow us on Instagram</a>
+  <p class="sub">@khatribandhu_susroad</p>
+</section>
+
+<style>
+h2{font-size:18px}
+.step{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 8px;letter-spacing:.4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--pista);border-color:var(--pista);color:#fff;font-weight:600}
+textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.row{display:flex;gap:8px;margin-top:10px}
+.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);flex:0 0 auto;width:auto;padding:12px 16px}
+.go{background:var(--mango);color:#2a1608}
+.go[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+#toast{min-height:20px;font-size:13px;font-weight:600;color:var(--pista);margin-top:8px;text-align:center}
+</style>
+<section class="card">
+  <h2 data-t="h2">Tell Google how it was</h2>
+  <p class="note" style="margin-top:4px" data-t="intro">Tap what's true for you. We'll put it into words; change anything you like.</p>
+
+  <div class="step" data-t="s1">1 · What did you have?</div>
+  <div class="chips" id="items"></div>
+
+  <div class="step" data-t="s2">2 · How was it?</div>
+  <div class="chips" id="feel"></div>
+
+  <div class="step" data-t="s3">3 · Your review</div>
+  <textarea id="draft"></textarea>
+  <div class="row">
+    <button type="button" class="btn ghost" id="shuffle" data-t="reword">Reword</button>
+    <a class="btn go" id="go" aria-disabled="true" target="_blank" rel="noopener" data-t="go"
+       href="https://search.google.com/local/writereview?placeid=ChIJV3dXCUm_wjsR_4mWellHnP4">Copy &amp; open Google</a>
+  </div>
+  <div id="toast" role="status"></div>
+  <p class="note" data-t="how">On Google: choose your stars, long-press the box, tap Paste, then Post. Your honest opinion is what we want, good or bad.</p>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s), pick=a=>a[Math.floor(Math.random()*a.length)];
+const ITEMS=['mastani','pot','mango','sitaphal','pista','kesar','coconut','gulkand'];
+const FEELS=['taste','fresh','qty','service','staff','clean','family','value'];
+const L={
+en:{ui:{brand:'Khatri Bandhu',tag:'Pot Ice Cream & Mastani · Sus Road, Pune',ig:'Follow us on Instagram',h2:'Tell Google how it was',
+  intro:"Tap what's true for you. We'll put it into words; change anything you like.",s1:'1 · What did you have?',s2:'2 · How was it?',s3:'3 · Your review',
+  reword:'Reword',go:'Copy & open Google',how:'On Google: choose your stars, long-press the box, tap Paste, then Post. Your honest opinion is what we want, good or bad.',
+  ph:'Pick a few options above, or type here in your own words.',ok:'Copied. Paste it in the Google review box.',no:'Could not copy. Select the text and copy it, then continue.'},
+ items:{mastani:'Mastani',pot:'Pot ice cream',mango:'Mango',sitaphal:'Sitaphal',pista:'Pista',kesar:'Kesar',coconut:'Tender coconut',gulkand:'Gulkand'},
+ chips:{taste:'Great taste',fresh:'Fresh',qty:'Good quantity',service:'Quick service',staff:'Friendly staff',clean:'Clean place',family:'Good for family',value:'Worth the price'},
+ and:' and ',open:['Visited Khatri Bandhu on Sus Road.','Stopped by Khatri Bandhu at ANS Food Court, Sus.','Came to the Khatri Bandhu outlet on Sus Road.'],
+ had:['Had the %s.','Tried the %s.','We ordered %s.'],
+ feel:{taste:['The taste was really good.','Loved the flavour.'],fresh:['Everything felt fresh.','It tasted fresh.'],qty:['The quantity was good.','Portions were generous.'],
+  service:['Service was quick.','Hardly any waiting.'],staff:['The staff were friendly.','The team was polite and helpful.'],clean:['The place was clean.','The outlet is neat and hygienic.'],
+  family:['Nice spot to come with family.','We enjoyed it as a family.'],value:['It felt worth the price.','Good value for money.']},
+ close:['Will come again.','Would recommend it.','Worth a visit.','Will be back to try more flavours.']},
+mr:{ui:{brand:'खत्री बंधू',tag:'पॉट आईस्क्रीम आणि मस्तानी · सुस रोड, पुणे',ig:'Instagram वर फॉलो करा',h2:'तुमचा अनुभव Google वर सांगा',
+  intro:'तुमच्यासाठी जे खरं आहे ते निवडा. आम्ही ते शब्दांत मांडू; हवं ते बदला.',s1:'१ · काय घेतलं?',s2:'२ · कसं वाटलं?',s3:'३ · तुमचा रिव्ह्यू',
+  reword:'पुन्हा लिहा',go:'कॉपी करा आणि Google उघडा',how:'Google वर: स्टार निवडा, बॉक्सवर दाबून धरा, Paste करा आणि Post करा. चांगलं असो वा वाईट, तुमचं प्रामाणिक मत आम्हाला हवं आहे.',
+  ph:'वरचे पर्याय निवडा किंवा इथे स्वतःच्या शब्दांत लिहा.',ok:'कॉपी झालं. Google रिव्ह्यू बॉक्समध्ये पेस्ट करा.',no:'कॉपी झालं नाही. मजकूर निवडून कॉपी करा आणि पुढे जा.'},
+ items:{mastani:'मस्तानी',pot:'पॉट आईस्क्रीम',mango:'मँगो',sitaphal:'सीताफळ',pista:'पिस्ता',kesar:'केशर',coconut:'शहाळं',gulkand:'गुलकंद'},
+ chips:{taste:'चव छान',fresh:'फ्रेश',qty:'भरपूर क्वांटिटी',service:'झटपट सर्व्हिस',staff:'चांगला स्टाफ',clean:'स्वच्छ जागा',family:'फॅमिलीसाठी छान',value:'पैसे वसूल'},
+ and:' आणि ',open:['खत्री बंधू, सुस रोड इथे भेट दिली.','सुसच्या ANS फूड कोर्टमधल्या खत्री बंधूला गेलो होतो.','सुस रोडवरच्या खत्री बंधू आउटलेटला भेट दिली.'],
+ had:['%s ट्राय केलं.','आम्ही %s ऑर्डर केलं.'],
+ feel:{taste:['चव खूप छान होती.','फ्लेवर खूप आवडला.'],fresh:['सगळं फ्रेश होतं.','एकदम ताजं वाटलं.'],qty:['क्वांटिटी चांगली होती.','भरपूर दिलं.'],
+  service:['सर्व्हिस पटकन मिळाली.','जास्त वाट पाहावी लागली नाही.'],staff:['स्टाफ खूप चांगला आहे.','स्टाफ नम्र आणि मदत करणारा आहे.'],clean:['जागा स्वच्छ आहे.','आउटलेट नीटनेटकं आणि स्वच्छ आहे.'],
+  family:['फॅमिलीसोबत यायला छान जागा आहे.','फॅमिलीसोबत मजा आली.'],value:['किंमत योग्य वाटली.','पैसे वसूल.']},
+ close:['परत नक्की येणार.','नक्की ट्राय करा.','एकदा नक्की भेट द्या.','आणखी फ्लेवर ट्राय करायला परत येणार.']},
+hi:{ui:{brand:'खत्री बंधू',tag:'पॉट आइसक्रीम और मस्तानी · सुस रोड, पुणे',ig:'Instagram पर फॉलो करें',h2:'अपना अनुभव Google पर बताएं',
+  intro:'जो आपके लिए सच है वही चुनें। हम उसे शब्दों में लिख देंगे; जो चाहें बदल लें।',s1:'1 · क्या लिया?',s2:'2 · कैसा लगा?',s3:'3 · आपका रिव्यू',
+  reword:'दोबारा लिखें',go:'कॉपी करें और Google खोलें',how:'Google पर: स्टार चुनें, बॉक्स को दबाकर रखें, Paste करें और Post करें। अच्छा हो या बुरा, हमें आपकी सच्ची राय चाहिए।',
+  ph:'ऊपर से विकल्प चुनें या यहां अपने शब्दों में लिखें।',ok:'कॉपी हो गया। Google रिव्यू बॉक्स में पेस्ट करें।',no:'कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें और आगे बढ़ें।'},
+ items:{mastani:'मस्तानी',pot:'पॉट आइसक्रीम',mango:'मैंगो',sitaphal:'सीताफल',pista:'पिस्ता',kesar:'केसर',coconut:'टेंडर कोकोनट',gulkand:'गुलकंद'},
+ chips:{taste:'स्वाद बढ़िया',fresh:'फ्रेश',qty:'अच्छी क्वांटिटी',service:'जल्दी सर्विस',staff:'अच्छा स्टाफ',clean:'साफ जगह',family:'फैमिली के लिए अच्छा',value:'पैसा वसूल'},
+ and:' और ',open:['खत्री बंधू, सुस रोड गए थे।','सुस के ANS फूड कोर्ट में खत्री बंधू गए थे।','सुस रोड के खत्री बंधू आउटलेट पर गए थे।'],
+ had:['%s ट्राय किया।','हमने %s ऑर्डर किया।'],
+ feel:{taste:['स्वाद बहुत अच्छा था।','फ्लेवर बहुत पसंद आया।'],fresh:['सब कुछ फ्रेश था।','एकदम ताज़ा लगा।'],qty:['क्वांटिटी अच्छी थी।','भरपूर मिला।'],
+  service:['सर्विस जल्दी मिली।','ज़्यादा इंतज़ार नहीं करना पड़ा।'],staff:['स्टाफ बहुत अच्छा है।','स्टाफ विनम्र और मददगार है।'],clean:['जगह साफ-सुथरी है।','आउटलेट साफ और व्यवस्थित है।'],
+  family:['फैमिली के साथ आने के लिए अच्छी जगह है।','फैमिली के साथ मज़ा आया।'],value:['दाम सही लगा।','पैसा वसूल।']},
+ close:['फिर ज़रूर आएंगे।','ज़रूर ट्राय करें।','एक बार ज़रूर जाएं।','और फ्लेवर ट्राय करने फिर आएंगे।']}
+};
+let lang='en', edited=false;
+const sel={items:new Set(),feel:new Set()};
+const draft=$('#draft'), go=$('#go'), toast=$('#toast');
+const join=(a,and)=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+and+a[a.length-1];
+
+function chips(id,keys,labels){
+  const box=$('#'+id); box.textContent='';
+  keys.forEach(k=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=labels[k];
+    b.setAttribute('aria-pressed',sel[id].has(k)?'true':'false');
+    b.addEventListener('click',()=>{ sel[id].has(k)?sel[id].delete(k):sel[id].add(k); b.setAttribute('aria-pressed',sel[id].has(k)?'true':'false'); build(); });
+    box.appendChild(b);
+  });
+}
+function render(){
+  const t=L[lang]; document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t.ui[e.dataset.t]);
+  draft.placeholder=t.ui.ph; toast.textContent='';
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang?'true':'false'));
+  chips('items',ITEMS,t.items); chips('feel',FEELS,t.chips);
+  if(!edited) build();
+}
+function build(){
+  const t=L[lang], its=ITEMS.filter(k=>sel.items.has(k)).map(k=>t.items[k]), fs=FEELS.filter(k=>sel.feel.has(k));
+  if(!its.length&&!fs.length){ if(!edited) draft.value=''; sync(); return; }
+  const parts=[pick(t.open)];
+  if(its.length) parts.push(pick(t.had).replace('%s',join(its,t.and)));
+  fs.forEach(k=>parts.push(pick(t.feel[k])));
+  parts.push(pick(t.close));
+  draft.value=parts.join(' '); edited=false; sync();
+}
+function sync(){ go.setAttribute('aria-disabled', draft.value.trim()?'false':'true'); }
+
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{ lang=b.dataset.l; edited=false; render(); }));
+$('#shuffle').addEventListener('click',build);
+draft.addEventListener('input',()=>{ edited=true; sync(); });
+go.addEventListener('click',()=>{
+  const t=draft.value.trim(); let ok=false;
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>{},()=>{}); ok=true; } }catch(e){}
+  if(!ok){ try{ const h=document.createElement('textarea'); h.value=t; h.readOnly=true; h.style.cssText='position:fixed;top:0;left:-9999px;font-size:16px';
+    document.body.appendChild(h); h.select(); h.setSelectionRange(0,t.length); ok=document.execCommand('copy'); h.remove(); }catch(e){} }
+  toast.textContent= ok ? L[lang].ui.ok : L[lang].ui.no;
+});
+render();
+</script>
+</body>
+</html>
