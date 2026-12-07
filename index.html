@@ -89,7 +89,8 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
 .special{display:none;margin-top:14px;background:var(--mango);color:#2a1608;border-radius:14px;padding:12px 16px;font-weight:700;text-align:center}
 .g-bar{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
 .g-wrap{position:relative;margin-top:8px}
-#game{width:100%;aspect-ratio:1;display:block;border-radius:14px;background:#3a2114;touch-action:none}
+#game{width:100%;aspect-ratio:3/4;display:block;border-radius:14px;background:#ffe9c7;touch-action:manipulation;cursor:pointer}
+.g-tag{display:inline-block;background:var(--pista);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;margin-bottom:8px}
 .g-over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px;border-radius:14px;background:rgba(42,22,8,.82);text-align:center;overflow:auto}
 .g-over #gMsg{color:#fff7ea;font-weight:800;font-size:22px}
 .g-over .outline{color:#fff7ea;margin-top:0}
@@ -103,13 +104,13 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
 #orderCard{display:none}
 </style>
 <section class="card" id="gameCard">
-  <h2 data-g="title">Mastani Snake</h2>
-  <p class="note" style="margin-top:4px" data-g="intro">Swipe to steer. Catch the flavours, don't bite your tail.</p>
-  <div class="g-bar"><span><span data-g="score">Score</span>: <b id="gScore">0</b></span><span><span data-g="best">Best</span>: <b id="gBest">0</b></span></div>
-  <div class="g-wrap"><canvas id="game" width="640" height="640"></canvas>
+  <div class="g-tag" data-g="tag">Stuck in the queue? Play till you reach the counter.</div>
+  <h2 data-g="title">Scoop Stack</h2>
+  <p class="note" style="margin-top:4px" data-g="intro">Tap to drop each scoop. Build the tallest stack.</p>
+  <div class="g-bar"><span><span data-g="score">Scoops</span>: <b id="gScore">0</b></span><span id="gLives"></span><span><span data-g="best">Best</span>: <b id="gBest">0</b></span></div>
+  <div class="g-wrap"><canvas id="game" width="720" height="960"></canvas>
     <div class="g-over" id="gOver"><div id="gMsg"></div><button type="button" class="btn go" id="gStart">Start</button>
       <button type="button" class="btn outline" id="gShare" style="display:none">Share my score</button><img id="gImg" alt="" style="display:none"><p class="note" id="gHint" style="display:none"></p></div></div>
-  <div class="g-pad"><button type="button" data-d="0,-1" aria-label="Up">▲</button><div><button type="button" data-d="-1,0" aria-label="Left">◀</button><button type="button" data-d="1,0" aria-label="Right">▶</button></div><button type="button" data-d="0,1" aria-label="Down">▼</button></div>
 </section>
 
 <section class="card">
@@ -237,70 +238,88 @@ hi:{qTitle:'आप कौन सी मस्तानी हैं?',qIntro:'�
   of:'सवाल %a / %b',youAre:'आप हैं',share:'मेरा रिज़ल्ट शेयर करें',again:'फिर खेलें',saveHint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।',}
 };
 const G={
-en:{title:'Mastani Snake',intro:"Swipe to steer. Catch the flavours, don't bite your tail.",score:'Score',best:'Best',start:'Start',again:'Play again',over:'Game over',share:'Share my score',card:'I scored',hint:'Long-press the picture to save it, then post it to your story and tag us.'},
-mr:{title:'मस्तानी स्नेक',intro:'स्वाइप करून वळवा. फ्लेवर पकडा, स्वतःच्या शेपटीला चावू नका.',score:'स्कोअर',best:'बेस्ट',start:'सुरू करा',again:'पुन्हा खेळा',over:'गेम ओव्हर',share:'माझा स्कोअर शेअर करा',card:'माझा स्कोअर',hint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका आणि आम्हाला टॅग करा.'},
-hi:{title:'मस्तानी स्नेक',intro:'स्वाइप करके मोड़ें। फ्लेवर पकड़ें, अपनी पूंछ न काटें।',score:'स्कोर',best:'बेस्ट',start:'शुरू करें',again:'फिर खेलें',over:'गेम ओवर',share:'मेरा स्कोर शेयर करें',card:'मेरा स्कोर',hint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।'}
+en:{tag:'Stuck in the queue? Play till you reach the counter.',title:'Scoop Stack',intro:'Tap to drop each scoop. Build the tallest stack.',score:'Scoops',best:'Best',start:'Start',again:'Play again',over:'Stack over',share:'Share my score',card:'I stacked',unit:'scoops',perfect:'Perfect!',hint:'Long-press the picture to save it, then post it to your story and tag us.'},
+mr:{tag:'रांगेत कंटाळा आलाय? काउंटर येईपर्यंत गेम खेळा.',title:'स्कूप स्टॅक',intro:'टॅप करून स्कूप टाका. सगळ्यात उंच स्टॅक बनवा.',score:'स्कूप',best:'बेस्ट',start:'सुरू करा',again:'पुन्हा खेळा',over:'स्टॅक संपला',share:'माझा स्कोअर शेअर करा',card:'मी रचले',unit:'स्कूप',perfect:'परफेक्ट!',hint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका आणि आम्हाला टॅग करा.'},
+hi:{tag:'लाइन में बोर हो रहे हैं? काउंटर आने तक गेम खेलें।',title:'स्कूप स्टैक',intro:'टैप करके स्कूप गिराएं। सबसे ऊंचा स्टैक बनाएं।',score:'स्कूप',best:'बेस्ट',start:'शुरू करें',again:'फिर खेलें',over:'स्टैक खत्म',share:'मेरा स्कोर शेयर करें',card:'मैंने लगाए',unit:'स्कूप',perfect:'परफेक्ट!',hint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।'}
 };
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const cv=$('#game'), cx=cv.getContext('2d'), N=16, C=cv.width/N, FOOD=['🥭','🍨','🍓','🥥','🍫','🍧'];
-let snake,dir,nd,food,gScore=0,gBest=0,timer=null,playing=false,played=false;
-try{ gBest=+localStorage.getItem('kbSnakeBest')||0; }catch(e){}
-function place(){ do{ food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N),e:pick(FOOD)}; }while(snake.some(s=>s.x===food.x&&s.y===food.y)); }
-function draw(){
-  cx.fillStyle='#3a2114'; cx.fillRect(0,0,cv.width,cv.height);
-  cx.fillStyle='rgba(255,247,234,.05)'; for(let x=0;x<N;x++)for(let y=0;y<N;y++) if((x+y)%2) cx.fillRect(x*C,y*C,C,C);
-  if(!snake) return;
-  cx.fillStyle='rgba(255,247,234,.9)'; cx.beginPath(); cx.arc(food.x*C+C/2,food.y*C+C/2,C*0.48,0,7); cx.fill();
-  cx.fillStyle='#3a2114'; cx.font=(C*0.7)+'px serif'; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(food.e,food.x*C+C/2,food.y*C+C/2+2);
-  snake.forEach((s,i)=>{ cx.fillStyle=i?(i%2?'#f8b133':'#f4a6c0'):'#fff7ea'; cx.beginPath(); cx.arc(s.x*C+C/2,s.y*C+C/2,C*0.46,0,7); cx.fill(); });
-  const h=snake[0]; cx.fillStyle='#3a2114'; cx.beginPath(); cx.arc(h.x*C+C/2+dir.x*C*0.15-dir.y*C*0.15,h.y*C+C/2+dir.y*C*0.15-dir.x*C*0.15,C*0.07,0,7); cx.arc(h.x*C+C/2+dir.x*C*0.15+dir.y*C*0.15,h.y*C+C/2+dir.y*C*0.15+dir.x*C*0.15,C*0.07,0,7); cx.fill();
+const FL=[['Mango','#f8b133'],['Pista','#9ccc65'],['Strawberry','#f48fb1'],['Sitaphal','#f6edd5'],['Gulkand','#e57399'],['Anjir','#b784a7'],['Choco Chips','#8d5a3b'],['Jambhul','#8e6bd1'],['Kesar','#ffcf70'],['Mawa','#ead7ae']];
+const cv=$('#game'), cx=cv.getContext('2d'), GW=360, GH=480, R=30, GAP=R*1.2, POT=GH-78;
+cx.scale(cv.width/GW,cv.height/GH);
+let stack=[],fall=null,cur=null,gScore=0,gBest=0,lives=3,cam=0,t0=0,tm=0,playing=false,played=false,flash=0,raf=0;
+try{ gBest=+localStorage.getItem('kbStackBest')||0; }catch(e){}
+function shade(h,k){ const n=parseInt(h.slice(1),16); let r=n>>16,g=n>>8&255,b=n&255; r=Math.min(255,Math.max(0,r+k)); g=Math.min(255,Math.max(0,g+k)); b=Math.min(255,Math.max(0,b+k)); return 'rgb('+r+','+g+','+b+')'; }
+function scoop(x,y,c){
+  cx.fillStyle=shade(c,-28); cx.beginPath(); cx.ellipse(x,y+R*0.62,R*1.06,R*0.36,0,0,7); cx.fill();
+  cx.fillStyle=c; cx.beginPath(); cx.arc(x,y,R,0,7); cx.fill();
+  cx.fillStyle=shade(c,38); cx.beginPath(); cx.ellipse(x-R*0.34,y-R*0.42,R*0.34,R*0.2,-0.5,0,7); cx.fill();
 }
-function step(){
-  dir=nd; const h={x:(snake[0].x+dir.x+N)%N,y:(snake[0].y+dir.y+N)%N};
-  if(snake.some(s=>s.x===h.x&&s.y===h.y)) return end();
-  snake.unshift(h);
-  if(h.x===food.x&&h.y===food.y){ gScore++; $('#gScore').textContent=gScore; place(); clearInterval(timer); timer=setInterval(step,Math.max(85,170-gScore*4)); } else snake.pop();
-  draw();
+function topY(n){ return POT-R*0.75-n*GAP+cam; }
+function draw(){
+  const g=cx.createLinearGradient(0,0,0,GH); g.addColorStop(0,'#fff6e3'); g.addColorStop(1,'#ffd9a8'); cx.fillStyle=g; cx.fillRect(0,0,GW,GH);
+  cx.fillStyle='rgba(255,255,255,.55)'; [[60,90,26],[300,150,34],[110,250,18],[280,330,22]].forEach(b=>{ cx.beginPath(); cx.arc(b[0],(b[1]+cam*0.4)%GH,b[2],0,7); cx.fill(); });
+  const py=POT+cam; cx.fillStyle='#8a4a22'; cx.fillRect(0,py+62,GW,GH);
+  cx.fillStyle='#c8733a'; cx.beginPath(); cx.moveTo(GW/2-52,py); cx.lineTo(GW/2+52,py); cx.quadraticCurveTo(GW/2+46,py+62,GW/2+26,py+64); cx.lineTo(GW/2-26,py+64); cx.quadraticCurveTo(GW/2-46,py+62,GW/2-52,py); cx.fill();
+  cx.fillStyle='#e59a5f'; cx.beginPath(); cx.roundRect(GW/2-58,py-8,116,14,7); cx.fill();
+  stack.forEach((s,i)=>scoop(s.x,topY(i),s.c));
+  if(fall) scoop(fall.x,fall.y,fall.c);
+  if(cur&&!fall&&playing){ scoop(cur.x,58,cur.c); cx.fillStyle='#3a2114'; cx.font='700 15px system-ui,sans-serif'; cx.textAlign='center'; cx.fillText(cur.n,GW/2,20); }
+  if(flash>0){ cx.globalAlpha=Math.min(1,flash*2); cx.fillStyle='#e07b00'; cx.font='800 30px system-ui,sans-serif'; cx.textAlign='center'; cx.fillText(G[lang].perfect,GW/2,150); cx.globalAlpha=1; }
+}
+function next(){ const f=pick(FL); cur={x:GW/2,n:f[0],c:f[1]}; t0=tm; }
+function hud(){ $('#gScore').textContent=gScore; $('#gLives').textContent='●'.repeat(lives)+'○'.repeat(3-lives); }
+function frame(ts){
+  const now=ts/1000, dt=Math.min(0.05,now-(tm||now)); tm=now; if(!playing) return;
+  const want=Math.max(0,(stack.length-4)*GAP); cam+=(want-cam)*Math.min(1,dt*6); flash=Math.max(0,flash-dt);
+  if(!fall){ cur.x=GW/2+(GW/2-R-8)*Math.sin((tm-t0)*(1.7+gScore*0.07)); }
+  else{
+    fall.y+=640*dt; const ty=topY(stack.length), tx=stack.length?stack[stack.length-1].x:GW/2, tol=stack.length?R*1.05:44;
+    if(!fall.miss&&fall.y>=ty){
+      const d=fall.x-tx;
+      if(Math.abs(d)<=tol){ const perfect=Math.abs(d)<6; stack.push({x:perfect?tx:fall.x,c:fall.c}); gScore+=perfect?2:1; if(perfect) flash=0.8; fall=null; next(); hud(); }
+      else fall.miss=true;
+    }
+    if(fall&&fall.y>GH+R){ fall=null; lives--; hud(); if(lives<=0){ end(); return; } next(); }
+  }
+  draw(); raf=requestAnimationFrame(frame);
 }
 function start(){
-  snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}]; dir=nd={x:1,y:0}; gScore=0; $('#gScore').textContent=0; place();
-  $('#gOver').style.display='none'; playing=true; played=true; clearInterval(timer); timer=setInterval(step,170); draw();
+  stack=[]; fall=null; gScore=0; lives=3; cam=0; flash=0; playing=true; played=true; tm=0; next(); t0=performance.now()/1000; hud();
+  $('#gOver').style.display='none'; cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
 }
+function drop(){ if(!playing||fall||!cur) return; fall={x:cur.x,y:58,c:cur.c}; }
 function scoreCard(){
   const c=document.createElement('canvas'), W=c.width=720, H=c.height=900, k=c.getContext('2d'), g=G[lang];
   k.fillStyle='#fff3d6'; k.fillRect(0,0,W,H); k.fillStyle='#3a2114'; k.fillRect(0,0,W,150);
   k.textAlign='center'; k.fillStyle='#fff7ea'; k.font='800 52px system-ui,sans-serif'; k.fillText(L[lang].ui.brand,W/2,95);
-  k.font='150px serif'; k.fillText('🍨',W/2,340);
-  k.fillStyle='#7a5f50'; k.font='600 38px system-ui,sans-serif'; k.fillText(g.card,W/2,470);
-  k.fillStyle='#e07b00'; k.font='800 190px system-ui,sans-serif'; k.fillText(gScore,W/2,650);
-  k.fillStyle='#3a2114'; k.font='800 46px system-ui,sans-serif'; k.fillText(g.title,W/2,740);
+  [['#f8b133',360],['#f48fb1',300],['#9ccc65',240]].forEach(v=>{ k.fillStyle=v[0]; k.beginPath(); k.arc(W/2,v[1],58,0,7); k.fill(); });
+  k.fillStyle='#c8733a'; k.beginPath(); k.moveTo(W/2-80,400); k.lineTo(W/2+80,400); k.lineTo(W/2+50,480); k.lineTo(W/2-50,480); k.fill();
+  k.fillStyle='#7a5f50'; k.font='600 38px system-ui,sans-serif'; k.fillText(g.card,W/2,560);
+  k.fillStyle='#e07b00'; k.font='800 150px system-ui,sans-serif'; k.fillText(gScore,W/2,700);
+  k.fillStyle='#3a2114'; k.font='800 44px system-ui,sans-serif'; k.fillText(g.unit+' · '+g.title,W/2,765);
   k.fillStyle='#f59e0b'; k.fillRect(0,H-100,W,100); k.fillStyle='#2a1608'; k.font='700 36px system-ui,sans-serif'; k.fillText('@khatribandhu_susroad',W/2,H-38);
   return c;
 }
 function end(){
-  playing=false; clearInterval(timer);
-  if(gScore>gBest){ gBest=gScore; try{ localStorage.setItem('kbSnakeBest',gBest); }catch(e){} }
+  playing=false; cancelAnimationFrame(raf); draw();
+  if(gScore>gBest){ gBest=gScore; try{ localStorage.setItem('kbStackBest',gBest); }catch(e){} }
   renderGame(true);
 }
 function renderGame(over){
   const g=G[lang];
   document.querySelectorAll('[data-g]').forEach(e=>e.textContent=g[e.dataset.g]);
-  $('#gBest').textContent=gBest; $('#gStart').textContent=played?g.again:g.start; $('#gShare').textContent=g.share; $('#gHint').textContent=g.hint;
+  $('#gBest').textContent=gBest; $('#gStart').textContent=played?g.again:g.start; $('#gShare').textContent=g.share; $('#gHint').textContent=g.hint; hud();
   if(playing) return;
   $('#gOver').style.display='flex'; $('#gMsg').textContent=played?(g.over+' · '+g.score+': '+gScore):'';
   $('#gShare').style.display=(played&&gScore>0)?'block':'none'; if(over){ $('#gImg').style.display='none'; $('#gHint').style.display='none'; }
+  if(!played) draw();
 }
-function turn(x,y){ if(!playing) return; if(x===-dir.x&&y===-dir.y) return; nd={x,y}; }
 $('#gStart').addEventListener('click',start);
 $('#gShare').addEventListener('click',()=>{ const c=scoreCard(); c.toBlob(async b=>{
-  try{ const f=new File([b],'mastani-snake.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:G[lang].card+' '+gScore+' · '+G[lang].title+' @khatribandhu_susroad'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ const f=new File([b],'scoop-stack.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:G[lang].card+' '+gScore+' '+G[lang].unit+' · '+G[lang].title+' @khatribandhu_susroad'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
   try{ $('#gImg').src=c.toDataURL('image/png'); $('#gImg').style.display='block'; $('#gHint').style.display='block'; }catch(e){} }); });
-document.querySelectorAll('.g-pad button').forEach(b=>b.addEventListener('click',()=>{ const d=b.dataset.d.split(','); turn(+d[0],+d[1]); }));
-document.addEventListener('keydown',e=>{ const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]; if(m&&playing){ e.preventDefault(); turn(m[0],m[1]); } });
-let ts=null;
-cv.addEventListener('touchstart',e=>{ ts=e.touches[0]; },{passive:true});
-cv.addEventListener('touchmove',e=>{ if(!ts) return; const t=e.touches[0], dx=t.clientX-ts.clientX, dy=t.clientY-ts.clientY;
-  if(Math.max(Math.abs(dx),Math.abs(dy))<18) return; Math.abs(dx)>Math.abs(dy)?turn(dx>0?1:-1,0):turn(0,dy>0?1:-1); ts=t; },{passive:true});
+cv.addEventListener('pointerdown',e=>{ e.preventDefault(); drop(); });
+document.addEventListener('keydown',e=>{ if(e.code==='Space'&&playing){ e.preventDefault(); drop(); } });
 function fbSync(){ const t=$('#fb').value.trim(), b=$('#fbBtn'); b.setAttribute('aria-disabled',t?'false':'true'); b.href=wa(X[lang].fbMsg+t); }
 function renderExtra(){
   const x=X[lang];

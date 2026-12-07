@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khatri Bandhu Sus Road – Rewards preview</title>
+<style>
+/* Plan: one-screen mobile card stack; cream + mango + pista on deep cocoa; big tap targets; EN/MR/HI toggle */
+:root{--bg:#fff7ea;--card:#ffffff;--ink:#3a2114;--mute:#7a5f50;--mango:#f59e0b;--pista:#5f8f3e;--line:#ecdcc4;--chip:#fff1d6}
+@media (prefers-color-scheme:dark){:root{--bg:#1e140e;--card:#2a1c14;--ink:#fbeedd;--mute:#c9b09d;--mango:#f8b133;--pista:#8fc06a;--line:#4a3426;--chip:#3a281c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+main{max-width:460px;margin:0 auto;padding:16px 16px 40px}
+h1,h2,p{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:15px;border-radius:14px;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.lang{display:flex;justify-content:center;gap:6px}
+.lang button{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.hero{text-align:center;padding:14px 0 4px}
+.hero .pot{font-size:44px;line-height:1}
+.hero h1{font-size:26px;margin-top:6px}
+.hero p{color:var(--mute);font-size:14px}
+</style>
+<div class="lang" id="lang" role="group" aria-label="Language">
+  <button type="button" data-l="en" aria-pressed="true">English</button>
+  <button type="button" data-l="mr" aria-pressed="false">मराठी</button>
+  <button type="button" data-l="hi" aria-pressed="false">हिंदी</button>
+</div>
+<header class="hero">
+  <div class="pot" aria-hidden="true">🍨</div>
+  <h1 data-t="brand">Khatri Bandhu</h1>
+  <p data-t="tag">Pot Ice Cream &amp; Mastani · Sus Road, Pune</p>
+</header>
+<div class="special" id="special"></div>
+
+<style>
+.ig{background:linear-gradient(90deg,#f59e0b,#e1306c 55%,#833ab4);color:#fff}
+.sub{color:var(--mute);font-size:13px;text-align:center;margin-top:8px}
+</style>
+<section class="card">
+  <a class="btn ig" href="https://www.instagram.com/khatribandhu_susroad" target="_blank" rel="noopener" data-t="ig">Follow us on Instagram</a>
+  <p class="sub">@khatribandhu_susroad</p>
+</section>
+
+<style>
+h2{font-size:18px}
+.step{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 8px;letter-spacing:.4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--pista);border-color:var(--pista);color:#fff;font-weight:600}
+textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.row{display:flex;gap:8px;margin-top:10px}
+.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);flex:0 0 auto;width:auto;padding:12px 16px}
+.go{background:var(--mango);color:#2a1608}
+.go[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+#toast{min-height:20px;font-size:13px;font-weight:600;color:var(--pista);margin-top:8px;text-align:center}
+</style>
+<section class="card">
+  <h2 data-t="h2">Tell Google how it was</h2>
+  <p class="note" style="margin-top:4px" data-t="intro">Tap what's true for you. We'll put it into words; change anything you like.</p>
+
+  <div class="step" data-t="s1">1 · What did you have?</div>
+  <div class="chips" id="items"></div>
+
+  <div class="step" data-t="s2">2 · How was it?</div>
+  <div class="chips" id="feel"></div>
+
+  <div class="step" data-t="s3">3 · Your review</div>
+  <textarea id="draft"></textarea>
+  <div class="row">
+    <button type="button" class="btn ghost" id="shuffle" data-t="reword">Reword</button>
+    <a class="btn go" id="go" aria-disabled="true" target="_blank" rel="noopener" data-t="go"
+       href="https://search.google.com/local/writereview?placeid=ChIJV3dXCUm_wjsR_4mWellHnP4">Copy &amp; open Google</a>
+  </div>
+  <div id="toast" role="status"></div>
+  <p class="note" data-t="how">On Google: choose your stars, long-press the box, tap Paste, then Post. Your honest opinion is what we want, good or bad.</p>
+</section>
+
+<style>
+.special{display:none;margin-top:14px;background:var(--mango);color:#2a1608;border-radius:14px;padding:12px 16px;font-weight:700;text-align:center}
+.g-bar{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
+.g-wrap{position:relative;margin-top:8px}
+#game{width:100%;aspect-ratio:3/4;display:block;border-radius:14px;background:#ffe9c7;touch-action:manipulation;cursor:pointer}
+.g-tag{display:inline-block;background:var(--pista);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;margin-bottom:8px}
+.g-over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px;border-radius:14px;background:rgba(42,22,8,.82);text-align:center;overflow:auto}
+.g-over #gMsg{color:#fff7ea;font-weight:800;font-size:22px}
+.g-over .outline{color:#fff7ea;margin-top:0}
+.g-over img{width:60%;margin:0 auto;border-radius:10px}
+.g-over .note{color:#f3dcc0;margin-top:0}
+.g-pad{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+.g-pad div{display:flex;gap:64px}
+.g-pad button{width:56px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-size:18px;cursor:pointer}
+.wa{background:#1faa59;color:#fff}
+.outline{background:transparent;border:1.5px solid var(--line);color:var(--ink);margin-top:8px}
+#orderCard{display:none}
+</style>
+<section class="card" id="gameCard">
+  <div class="g-tag" data-g="tag">Stuck in the queue? Play till you reach the counter.</div>
+  <h2 data-g="title">Scoop Stack</h2>
+  <p class="note" style="margin-top:4px" data-g="intro">Tap to drop each scoop. Build the tallest stack.</p>
+  <div class="g-bar"><span><span data-g="score">Scoops</span>: <b id="gScore">0</b></span><span id="gLives"></span><span><span data-g="best">Best</span>: <b id="gBest">0</b></span></div>
+  <div class="g-wrap"><canvas id="game" width="720" height="960"></canvas>
+    <div class="g-over" id="gOver"><div id="gMsg"></div><button type="button" class="btn go" id="gStart">Start</button>
+      <button type="button" class="btn outline" id="gShare" style="display:none">Share my score</button><img id="gImg" alt="" style="display:none"><p class="note" id="gHint" style="display:none"></p></div></div>
+</section>
+
+<style>
+.pv{background:#b3261e;color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:6px 10px;margin-bottom:10px;text-align:center}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.dots i{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:var(--mute)}
+.dots i.on{background:var(--mango);border:2px solid var(--mango);color:#2a1608}
+.dots i.gift{border-color:var(--pista)}
+.badge{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);opacity:.55}
+.badge.on{opacity:1;border-color:var(--pista);background:var(--chip)}
+.badge b{flex:0 0 40px;height:40px;border-radius:50%;background:var(--pista);color:#fff;display:flex;align-items:center;justify-content:center}
+.pin{display:none;gap:8px;margin-top:10px;align-items:center}
+.pin input{flex:1;min-width:0;font:inherit;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.pin button{font:inherit;font-weight:700;padding:11px 14px;border-radius:10px;border:0;background:var(--ink);color:var(--bg)}
+#lMsg{min-height:18px;font-size:13px;font-weight:600;margin-top:6px}
+</style>
+<section class="card" id="loyal">
+  <div class="pv">PREVIEW ONLY · sample rewards, not final · staff PIN for demo: 2468</div>
+  <h2>My Rewards</h2>
+  <p class="note" style="margin-top:4px">Show this screen at the counter. Our staff add your points.</p>
+  <div class="step">Visit card · <span id="lCount">0</span>/10</div>
+  <div class="dots" id="lDots"></div>
+  <p class="note">5 visits: free dry fruit topping · 10 visits: free single scoop</p>
+  <div class="row"><button type="button" class="btn go" data-act="visit">Add a visit (staff)</button><button type="button" class="btn ghost" data-act="redeem" id="lRedeem" style="display:none">Redeem</button></div>
+  <div class="step">Badges</div>
+  <div class="badge" id="bStory"><b>★</b><div><strong>Mastani Insider</strong><div class="note" style="margin:0">Post a story tagging @khatribandhu_susroad and show it at the counter.</div></div></div>
+  <button type="button" class="btn outline" data-act="story">I posted a story (staff)</button>
+  <div class="badge" id="bFive"><b>5</b><div><strong>Flavour Explorer</strong><div class="note" style="margin:0">Try 5 different flavours.</div></div></div>
+  <div class="badge" id="bTen"><b>10</b><div><strong>Flavour Champion</strong><div class="note" style="margin:0">Try 10 different flavours.</div></div></div>
+  <div class="step">Flavour passport · <span id="lFl">0</span> tried</div>
+  <div class="chips" id="lFlav"></div>
+  <div class="pin" id="lPin"><input id="lPinIn" type="password" inputmode="numeric" autocomplete="off" placeholder="Staff PIN"><button type="button" id="lPinOk">OK</button></div>
+  <div id="lMsg" role="status"></div>
+</section>
+
+<section class="card">
+  <h2 data-x="waTitle">Party packs and bulk orders</h2>
+  <p class="note" style="margin-top:4px" data-x="waIntro">Birthdays, functions, office treats. Ask us on WhatsApp.</p>
+  <a class="btn wa" id="waBtn" style="margin-top:12px" target="_blank" rel="noopener" data-x="waBtn">Chat on WhatsApp</a>
+</section>
+
+<section class="card" id="orderCard">
+  <h2 data-x="ordTitle">Order from home</h2>
+  <a class="btn outline" id="zBtn" target="_blank" rel="noopener">Order on Zomato</a>
+  <a class="btn outline" id="sBtn" target="_blank" rel="noopener">Order on Swiggy</a>
+</section>
+
+<section class="card">
+  <h2 data-x="fbTitle">Tell the owner</h2>
+  <p class="note" style="margin-top:4px" data-x="fbIntro">Something we should fix or keep doing? This goes privately to the owner, not online.</p>
+  <textarea id="fb" style="min-height:90px"></textarea>
+  <a class="btn outline go" id="fbBtn" aria-disabled="true" target="_blank" rel="noopener" data-x="fbBtn">Send privately on WhatsApp</a>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s), pick=a=>a[Math.floor(Math.random()*a.length)];
+const ITEMS=['mastani','pot','mango','sitaphal','pista','kesar','coconut','gulkand'];
+const FEELS=['taste','fresh','qty','service','staff','clean','family','value'];
+const L={
+en:{ui:{brand:'Khatri Bandhu',tag:'Pot Ice Cream & Mastani · Sus Road, Pune',ig:'Follow us on Instagram',h2:'Tell Google how it was',
+  intro:"Tap what's true for you. We'll put it into words; change anything you like.",s1:'1 · What did you have?',s2:'2 · How was it?',s3:'3 · Your review',
+  reword:'Reword',go:'Copy & open Google',how:'On Google: choose your stars, long-press the box, tap Paste, then Post. Your honest opinion is what we want, good or bad.',
+  ph:'Pick a few options above, or type here in your own words.',ok:'Copied. Paste it in the Google review box.',no:'Could not copy. Select the text and copy it, then continue.'},
+ items:{mastani:'Mastani',pot:'Pot ice cream',mango:'Mango',sitaphal:'Sitaphal',pista:'Pista',kesar:'Kesar',coconut:'Tender coconut',gulkand:'Gulkand'},
+ chips:{taste:'Great taste',fresh:'Fresh',qty:'Good quantity',service:'Quick service',staff:'Friendly staff',clean:'Clean place',family:'Good for family',value:'Worth the price'},
+ and:' and ',open:['Visited Khatri Bandhu on Sus Road.','Stopped by Khatri Bandhu at ANS Food Court, Sus.','Came to the Khatri Bandhu outlet on Sus Road.'],
+ had:['Had the %s.','Tried the %s.','We ordered %s.'],
+ feel:{taste:['The taste was really good.','Loved the flavour.'],fresh:['Everything felt fresh.','It tasted fresh.'],qty:['The quantity was good.','Portions were generous.'],
+  service:['Service was quick.','Hardly any waiting.'],staff:['The staff were friendly.','The team was polite and helpful.'],clean:['The place was clean.','The outlet is neat and hygienic.'],
+  family:['Nice spot to come with family.','We enjoyed it as a family.'],value:['It felt worth the price.','Good value for money.']},
+ close:['Will come again.','Would recommend it.','Worth a visit.','Will be back to try more flavours.']},
+mr:{ui:{brand:'खत्री बंधू',tag:'पॉट आईस्क्रीम आणि मस्तानी · सुस रोड, पुणे',ig:'Instagram वर फॉलो करा',h2:'तुमचा अनुभव Google वर सांगा',
+  intro:'तुमच्यासाठी जे खरं आहे ते निवडा. आम्ही ते शब्दांत मांडू; हवं ते बदला.',s1:'१ · काय घेतलं?',s2:'२ · कसं वाटलं?',s3:'३ · तुमचा रिव्ह्यू',
+  reword:'पुन्हा लिहा',go:'कॉपी करा आणि Google उघडा',how:'Google वर: स्टार निवडा, बॉक्सवर दाबून धरा, Paste करा आणि Post करा. चांगलं असो वा वाईट, तुमचं प्रामाणिक मत आम्हाला हवं आहे.',
+  ph:'वरचे पर्याय निवडा किंवा इथे स्वतःच्या शब्दांत लिहा.',ok:'कॉपी झालं. Google रिव्ह्यू बॉक्समध्ये पेस्ट करा.',no:'कॉपी झालं नाही. मजकूर निवडून कॉपी करा आणि पुढे जा.'},
+ items:{mastani:'मस्तानी',pot:'पॉट आईस्क्रीम',mango:'मँगो',sitaphal:'सीताफळ',pista:'पिस्ता',kesar:'केशर',coconut:'शहाळं',gulkand:'गुलकंद'},
+ chips:{taste:'चव छान',fresh:'फ्रेश',qty:'भरपूर क्वांटिटी',service:'झटपट सर्व्हिस',staff:'चांगला स्टाफ',clean:'स्वच्छ जागा',family:'फॅमिलीसाठी छान',value:'पैसे वसूल'},
+ and:' आणि ',open:['खत्री बंधू, सुस रोड इथे भेट दिली.','सुसच्या ANS फूड कोर्टमधल्या खत्री बंधूला गेलो होतो.','सुस रोडवरच्या खत्री बंधू आउटलेटला भेट दिली.'],
+ had:['%s ट्राय केलं.','आम्ही %s ऑर्डर केलं.'],
+ feel:{taste:['चव खूप छान होती.','फ्लेवर खूप आवडला.'],fresh:['सगळं फ्रेश होतं.','एकदम ताजं वाटलं.'],qty:['क्वांटिटी चांगली होती.','भरपूर दिलं.'],
+  service:['सर्व्हिस पटकन मिळाली.','जास्त वाट पाहावी लागली नाही.'],staff:['स्टाफ खूप चांगला आहे.','स्टाफ नम्र आणि मदत करणारा आहे.'],clean:['जागा स्वच्छ आहे.','आउटलेट नीटनेटकं आणि स्वच्छ आहे.'],
+  family:['फॅमिलीसोबत यायला छान जागा आहे.','फॅमिलीसोबत मजा आली.'],value:['किंमत योग्य वाटली.','पैसे वसूल.']},
+ close:['परत नक्की येणार.','नक्की ट्राय करा.','एकदा नक्की भेट द्या.','आणखी फ्लेवर ट्राय करायला परत येणार.']},
+hi:{ui:{brand:'खत्री बंधू',tag:'पॉट आइसक्रीम और मस्तानी · सुस रोड, पुणे',ig:'Instagram पर फॉलो करें',h2:'अपना अनुभव Google पर बताएं',
+  intro:'जो आपके लिए सच है वही चुनें। हम उसे शब्दों में लिख देंगे; जो चाहें बदल लें।',s1:'1 · क्या लिया?',s2:'2 · कैसा लगा?',s3:'3 · आपका रिव्यू',
+  reword:'दोबारा लिखें',go:'कॉपी करें और Google खोलें',how:'Google पर: स्टार चुनें, बॉक्स को दबाकर रखें, Paste करें और Post करें। अच्छा हो या बुरा, हमें आपकी सच्ची राय चाहिए।',
+  ph:'ऊपर से विकल्प चुनें या यहां अपने शब्दों में लिखें।',ok:'कॉपी हो गया। Google रिव्यू बॉक्स में पेस्ट करें।',no:'कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें और आगे बढ़ें।'},
+ items:{mastani:'मस्तानी',pot:'पॉट आइसक्रीम',mango:'मैंगो',sitaphal:'सीताफल',pista:'पिस्ता',kesar:'केसर',coconut:'टेंडर कोकोनट',gulkand:'गुलकंद'},
+ chips:{taste:'स्वाद बढ़िया',fresh:'फ्रेश',qty:'अच्छी क्वांटिटी',service:'जल्दी सर्विस',staff:'अच्छा स्टाफ',clean:'साफ जगह',family:'फैमिली के लिए अच्छा',value:'पैसा वसूल'},
+ and:' और ',open:['खत्री बंधू, सुस रोड गए थे।','सुस के ANS फूड कोर्ट में खत्री बंधू गए थे।','सुस रोड के खत्री बंधू आउटलेट पर गए थे।'],
+ had:['%s ट्राय किया।','हमने %s ऑर्डर किया।'],
+ feel:{taste:['स्वाद बहुत अच्छा था।','फ्लेवर बहुत पसंद आया।'],fresh:['सब कुछ फ्रेश था।','एकदम ताज़ा लगा।'],qty:['क्वांटिटी अच्छी थी।','भरपूर मिला।'],
+  service:['सर्विस जल्दी मिली।','ज़्यादा इंतज़ार नहीं करना पड़ा।'],staff:['स्टाफ बहुत अच्छा है।','स्टाफ विनम्र और मददगार है।'],clean:['जगह साफ-सुथरी है।','आउटलेट साफ और व्यवस्थित है।'],
+  family:['फैमिली के साथ आने के लिए अच्छी जगह है।','फैमिली के साथ मज़ा आया।'],value:['दाम सही लगा।','पैसा वसूल।']},
+ close:['फिर ज़रूर आएंगे।','ज़रूर ट्राय करें।','एक बार ज़रूर जाएं।','और फ्लेवर ट्राय करने फिर आएंगे।']}
+};
+let lang='en', edited=false;
+const sel={items:new Set(),feel:new Set()};
+const draft=$('#draft'), go=$('#go'), toast=$('#toast');
+const join=(a,and)=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+and+a[a.length-1];
+
+function chips(id,keys,labels){
+  const box=$('#'+id); box.textContent='';
+  keys.forEach(k=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=labels[k];
+    b.setAttribute('aria-pressed',sel[id].has(k)?'true':'false');
+    b.addEventListener('click',()=>{ sel[id].has(k)?sel[id].delete(k):sel[id].add(k); b.setAttribute('aria-pressed',sel[id].has(k)?'true':'false'); build(); });
+    box.appendChild(b);
+  });
+}
+function render(){
+  const t=L[lang]; document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t.ui[e.dataset.t]);
+  draft.placeholder=t.ui.ph; toast.textContent='';
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang?'true':'false'));
+  chips('items',ITEMS,t.items); chips('feel',FEELS,t.chips);
+  if(!edited) build();
+}
+function build(){
+  const t=L[lang], its=ITEMS.filter(k=>sel.items.has(k)).map(k=>t.items[k]), fs=FEELS.filter(k=>sel.feel.has(k));
+  if(!its.length&&!fs.length){ if(!edited) draft.value=''; sync(); return; }
+  const parts=[pick(t.open)];
+  if(its.length) parts.push(pick(t.had).replace('%s',join(its,t.and)));
+  fs.forEach(k=>parts.push(pick(t.feel[k])));
+  parts.push(pick(t.close));
+  draft.value=parts.join(' '); edited=false; sync();
+}
+function sync(){ go.setAttribute('aria-disabled', draft.value.trim()?'false':'true'); }
+
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{ lang=b.dataset.l; edited=false; render(); }));
+$('#shuffle').addEventListener('click',build);
+draft.addEventListener('input',()=>{ edited=true; sync(); });
+go.addEventListener('click',()=>{
+  const t=draft.value.trim(); let ok=false;
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>{},()=>{}); ok=true; } }catch(e){}
+  if(!ok){ try{ const h=document.createElement('textarea'); h.value=t; h.readOnly=true; h.style.cssText='position:fixed;top:0;left:-9999px;font-size:16px';
+    document.body.appendChild(h); h.select(); h.setSelectionRange(0,t.length); ok=document.execCommand('copy'); h.remove(); }catch(e){} }
+  toast.textContent= ok ? L[lang].ui.ok : L[lang].ui.no;
+});
+/* ---- Owner settings: edit these lines only ---- */
+const WA='919657611010';
+const SPECIAL={en:'',mr:'',hi:''};          // today's special; leave empty to hide
+const ORDER={zomato:'https://zomato.onelink.me/xqzv/32us8jj3',swiggy:''};          // paste outlet links; leave empty to hide
+/* ---------------------------------------------- */
+const X={
+en:{qTitle:'Which Mastani are you?',qIntro:'Four quick taps. Find your match.',waTitle:'Party packs and bulk orders',waIntro:'Birthdays, functions, office treats. Ask us on WhatsApp.',waBtn:'Chat on WhatsApp',
+  ordTitle:'Order from home',fbTitle:'Tell the owner',fbIntro:'Something we should fix or keep doing? This goes privately to the owner, not online.',fbBtn:'Send privately on WhatsApp',fbPh:'Type your message here.',
+  waMsg:'Hi Khatri Bandhu Sus Road, I would like to ask about a party pack / bulk order.',fbMsg:'Feedback for Khatri Bandhu Sus Road: ',
+  of:'Question %a of %b',youAre:'You are a',share:'Share my result',again:'Play again',saveHint:'Long-press the picture to save it, then post it to your story and tag us.',},
+mr:{qTitle:'तुम्ही कोणती मस्तानी आहात?',qIntro:'चार झटपट टॅप. तुमची जोडी शोधा.',waTitle:'पार्टी पॅक आणि बल्क ऑर्डर',waIntro:'वाढदिवस, कार्यक्रम, ऑफिस ट्रीट. WhatsApp वर विचारा.',waBtn:'WhatsApp वर चॅट करा',
+  ordTitle:'घरबसल्या ऑर्डर करा',fbTitle:'मालकांना सांगा',fbIntro:'काही सुधारायला हवं किंवा काही आवडलं? हे फक्त मालकांपर्यंत जातं, ऑनलाइन दिसत नाही.',fbBtn:'WhatsApp वर खाजगी पाठवा',fbPh:'तुमचा संदेश इथे लिहा.',
+  waMsg:'नमस्कार खत्री बंधू सुस रोड, मला पार्टी पॅक / बल्क ऑर्डरबद्दल विचारायचं आहे.',fbMsg:'खत्री बंधू सुस रोडसाठी अभिप्राय: ',
+  of:'प्रश्न %a / %b',youAre:'तुम्ही आहात',share:'माझा निकाल शेअर करा',again:'पुन्हा खेळा',saveHint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका आणि आम्हाला टॅग करा.',},
+hi:{qTitle:'आप कौन सी मस्तानी हैं?',qIntro:'चार झटपट टैप। अपनी जोड़ी ढूंढें।',waTitle:'पार्टी पैक और बल्क ऑर्डर',waIntro:'जन्मदिन, फंक्शन, ऑफिस ट्रीट। WhatsApp पर पूछें।',waBtn:'WhatsApp पर चैट करें',
+  ordTitle:'घर बैठे ऑर्डर करें',fbTitle:'मालिक को बताएं',fbIntro:'कुछ सुधारना चाहिए या कुछ अच्छा लगा? यह सिर्फ मालिक तक जाता है, ऑनलाइन नहीं दिखता।',fbBtn:'WhatsApp पर निजी भेजें',fbPh:'अपना संदेश यहां लिखें।',
+  waMsg:'नमस्ते खत्री बंधू सुस रोड, मुझे पार्टी पैक / बल्क ऑर्डर के बारे में पूछना है।',fbMsg:'खत्री बंधू सुस रोड के लिए फीडबैक: ',
+  of:'सवाल %a / %b',youAre:'आप हैं',share:'मेरा रिज़ल्ट शेयर करें',again:'फिर खेलें',saveHint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।',}
+};
+const G={
+en:{tag:'Stuck in the queue? Play till you reach the counter.',title:'Scoop Stack',intro:'Tap to drop each scoop. Build the tallest stack.',score:'Scoops',best:'Best',start:'Start',again:'Play again',over:'Stack over',share:'Share my score',card:'I stacked',unit:'scoops',perfect:'Perfect!',hint:'Long-press the picture to save it, then post it to your story and tag us.'},
+mr:{tag:'रांगेत कंटाळा आलाय? काउंटर येईपर्यंत गेम खेळा.',title:'स्कूप स्टॅक',intro:'टॅप करून स्कूप टाका. सगळ्यात उंच स्टॅक बनवा.',score:'स्कूप',best:'बेस्ट',start:'सुरू करा',again:'पुन्हा खेळा',over:'स्टॅक संपला',share:'माझा स्कोअर शेअर करा',card:'मी रचले',unit:'स्कूप',perfect:'परफेक्ट!',hint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका आणि आम्हाला टॅग करा.'},
+hi:{tag:'लाइन में बोर हो रहे हैं? काउंटर आने तक गेम खेलें।',title:'स्कूप स्टैक',intro:'टैप करके स्कूप गिराएं। सबसे ऊंचा स्टैक बनाएं।',score:'स्कूप',best:'बेस्ट',start:'शुरू करें',again:'फिर खेलें',over:'स्टैक खत्म',share:'मेरा स्कोर शेयर करें',card:'मैंने लगाए',unit:'स्कूप',perfect:'परफेक्ट!',hint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।'}
+};
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const FL=[['Mango','#f8b133'],['Pista','#9ccc65'],['Strawberry','#f48fb1'],['Sitaphal','#f6edd5'],['Gulkand','#e57399'],['Anjir','#b784a7'],['Choco Chips','#8d5a3b'],['Jambhul','#8e6bd1'],['Kesar','#ffcf70'],['Mawa','#ead7ae']];
+const cv=$('#game'), cx=cv.getContext('2d'), GW=360, GH=480, R=30, GAP=R*1.2, POT=GH-78;
+cx.scale(cv.width/GW,cv.height/GH);
+let stack=[],fall=null,cur=null,gScore=0,gBest=0,lives=3,cam=0,t0=0,tm=0,playing=false,played=false,flash=0,raf=0;
+try{ gBest=+localStorage.getItem('kbStackBest')||0; }catch(e){}
+function shade(h,k){ const n=parseInt(h.slice(1),16); let r=n>>16,g=n>>8&255,b=n&255; r=Math.min(255,Math.max(0,r+k)); g=Math.min(255,Math.max(0,g+k)); b=Math.min(255,Math.max(0,b+k)); return 'rgb('+r+','+g+','+b+')'; }
+function scoop(x,y,c){
+  cx.fillStyle=shade(c,-28); cx.beginPath(); cx.ellipse(x,y+R*0.62,R*1.06,R*0.36,0,0,7); cx.fill();
+  cx.fillStyle=c; cx.beginPath(); cx.arc(x,y,R,0,7); cx.fill();
+  cx.fillStyle=shade(c,38); cx.beginPath(); cx.ellipse(x-R*0.34,y-R*0.42,R*0.34,R*0.2,-0.5,0,7); cx.fill();
+}
+function topY(n){ return POT-R*0.75-n*GAP+cam; }
+function draw(){
+  const g=cx.createLinearGradient(0,0,0,GH); g.addColorStop(0,'#fff6e3'); g.addColorStop(1,'#ffd9a8'); cx.fillStyle=g; cx.fillRect(0,0,GW,GH);
+  cx.fillStyle='rgba(255,255,255,.55)'; [[60,90,26],[300,150,34],[110,250,18],[280,330,22]].forEach(b=>{ cx.beginPath(); cx.arc(b[0],(b[1]+cam*0.4)%GH,b[2],0,7); cx.fill(); });
+  const py=POT+cam; cx.fillStyle='#8a4a22'; cx.fillRect(0,py+62,GW,GH);
+  cx.fillStyle='#c8733a'; cx.beginPath(); cx.moveTo(GW/2-52,py); cx.lineTo(GW/2+52,py); cx.quadraticCurveTo(GW/2+46,py+62,GW/2+26,py+64); cx.lineTo(GW/2-26,py+64); cx.quadraticCurveTo(GW/2-46,py+62,GW/2-52,py); cx.fill();
+  cx.fillStyle='#e59a5f'; cx.beginPath(); cx.roundRect(GW/2-58,py-8,116,14,7); cx.fill();
+  stack.forEach((s,i)=>scoop(s.x,topY(i),s.c));
+  if(fall) scoop(fall.x,fall.y,fall.c);
+  if(cur&&!fall&&playing){ scoop(cur.x,58,cur.c); cx.fillStyle='#3a2114'; cx.font='700 15px system-ui,sans-serif'; cx.textAlign='center'; cx.fillText(cur.n,GW/2,20); }
+  if(flash>0){ cx.globalAlpha=Math.min(1,flash*2); cx.fillStyle='#e07b00'; cx.font='800 30px system-ui,sans-serif'; cx.textAlign='center'; cx.fillText(G[lang].perfect,GW/2,150); cx.globalAlpha=1; }
+}
+function next(){ const f=pick(FL); cur={x:GW/2,n:f[0],c:f[1]}; t0=tm; }
+function hud(){ $('#gScore').textContent=gScore; $('#gLives').textContent='●'.repeat(lives)+'○'.repeat(3-lives); }
+function frame(ts){
+  const now=ts/1000, dt=Math.min(0.05,now-(tm||now)); tm=now; if(!playing) return;
+  const want=Math.max(0,(stack.length-4)*GAP); cam+=(want-cam)*Math.min(1,dt*6); flash=Math.max(0,flash-dt);
+  if(!fall){ cur.x=GW/2+(GW/2-R-8)*Math.sin((tm-t0)*(1.7+gScore*0.07)); }
+  else{
+    fall.y+=640*dt; const ty=topY(stack.length), tx=stack.length?stack[stack.length-1].x:GW/2, tol=stack.length?R*1.05:44;
+    if(!fall.miss&&fall.y>=ty){
+      const d=fall.x-tx;
+      if(Math.abs(d)<=tol){ const perfect=Math.abs(d)<6; stack.push({x:perfect?tx:fall.x,c:fall.c}); gScore+=perfect?2:1; if(perfect) flash=0.8; fall=null; next(); hud(); }
+      else fall.miss=true;
+    }
+    if(fall&&fall.y>GH+R){ fall=null; lives--; hud(); if(lives<=0){ end(); return; } next(); }
+  }
+  draw(); raf=requestAnimationFrame(frame);
+}
+function start(){
+  stack=[]; fall=null; gScore=0; lives=3; cam=0; flash=0; playing=true; played=true; tm=0; next(); t0=performance.now()/1000; hud();
+  $('#gOver').style.display='none'; cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
+}
+function drop(){ if(!playing||fall||!cur) return; fall={x:cur.x,y:58,c:cur.c}; }
+function scoreCard(){
+  const c=document.createElement('canvas'), W=c.width=720, H=c.height=900, k=c.getContext('2d'), g=G[lang];
+  k.fillStyle='#fff3d6'; k.fillRect(0,0,W,H); k.fillStyle='#3a2114'; k.fillRect(0,0,W,150);
+  k.textAlign='center'; k.fillStyle='#fff7ea'; k.font='800 52px system-ui,sans-serif'; k.fillText(L[lang].ui.brand,W/2,95);
+  [['#f8b133',360],['#f48fb1',300],['#9ccc65',240]].forEach(v=>{ k.fillStyle=v[0]; k.beginPath(); k.arc(W/2,v[1],58,0,7); k.fill(); });
+  k.fillStyle='#c8733a'; k.beginPath(); k.moveTo(W/2-80,400); k.lineTo(W/2+80,400); k.lineTo(W/2+50,480); k.lineTo(W/2-50,480); k.fill();
+  k.fillStyle='#7a5f50'; k.font='600 38px system-ui,sans-serif'; k.fillText(g.card,W/2,560);
+  k.fillStyle='#e07b00'; k.font='800 150px system-ui,sans-serif'; k.fillText(gScore,W/2,700);
+  k.fillStyle='#3a2114'; k.font='800 44px system-ui,sans-serif'; k.fillText(g.unit+' · '+g.title,W/2,765);
+  k.fillStyle='#f59e0b'; k.fillRect(0,H-100,W,100); k.fillStyle='#2a1608'; k.font='700 36px system-ui,sans-serif'; k.fillText('@khatribandhu_susroad',W/2,H-38);
+  return c;
+}
+function end(){
+  playing=false; cancelAnimationFrame(raf); draw();
+  if(gScore>gBest){ gBest=gScore; try{ localStorage.setItem('kbStackBest',gBest); }catch(e){} }
+  renderGame(true);
+}
+function renderGame(over){
+  const g=G[lang];
+  document.querySelectorAll('[data-g]').forEach(e=>e.textContent=g[e.dataset.g]);
+  $('#gBest').textContent=gBest; $('#gStart').textContent=played?g.again:g.start; $('#gShare').textContent=g.share; $('#gHint').textContent=g.hint; hud();
+  if(playing) return;
+  $('#gOver').style.display='flex'; $('#gMsg').textContent=played?(g.over+' · '+g.score+': '+gScore):'';
+  $('#gShare').style.display=(played&&gScore>0)?'block':'none'; if(over){ $('#gImg').style.display='none'; $('#gHint').style.display='none'; }
+  if(!played) draw();
+}
+$('#gStart').addEventListener('click',start);
+$('#gShare').addEventListener('click',()=>{ const c=scoreCard(); c.toBlob(async b=>{
+  try{ const f=new File([b],'scoop-stack.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:G[lang].card+' '+gScore+' '+G[lang].unit+' · '+G[lang].title+' @khatribandhu_susroad'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ $('#gImg').src=c.toDataURL('image/png'); $('#gImg').style.display='block'; $('#gHint').style.display='block'; }catch(e){} }); });
+cv.addEventListener('pointerdown',e=>{ e.preventDefault(); drop(); });
+document.addEventListener('keydown',e=>{ if(e.code==='Space'&&playing){ e.preventDefault(); drop(); } });
+function fbSync(){ const t=$('#fb').value.trim(), b=$('#fbBtn'); b.setAttribute('aria-disabled',t?'false':'true'); b.href=wa(X[lang].fbMsg+t); }
+function renderExtra(){
+  const x=X[lang];
+  document.querySelectorAll('[data-x]').forEach(e=>e.textContent=x[e.dataset.x]);
+  const sp=$('#special'); sp.textContent=SPECIAL[lang]||SPECIAL.en; sp.style.display=sp.textContent?'block':'none';
+  $('#waBtn').href=wa(x.waMsg); $('#fb').placeholder=x.fbPh; fbSync();
+  $('#zBtn').href=ORDER.zomato; $('#zBtn').style.display=ORDER.zomato?'block':'none';
+  $('#sBtn').href=ORDER.swiggy; $('#sBtn').style.display=ORDER.swiggy?'block':'none';
+  $('#orderCard').style.display=(ORDER.zomato||ORDER.swiggy)?'block':'none';
+  renderGame();
+}
+$('#fb').addEventListener('input',fbSync);
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',renderExtra));
+render(); renderExtra();
+</script>
+<script>
+(function(){
+const PIN='2468', KEY='kbLoyalty';
+const FLV=['Mango','Pista','Mawa','Sitaphal','Gulkand','Butterscotch','Anjir','Strawberry','Choco Chips','Keshar Dry Fruit','Jambhul','Tender Coconut','Peru','Coffee','Vanilla','Roasted Almond','Belgium Chocolate','Cookies & Cream','Premium Biscoff','Spl. Mataka Mawa'];
+let st={v:0,story:false,fl:[]}; try{ st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
+let pending=null; const q=s=>document.querySelector(s);
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+function paint(){
+  q('#lCount').textContent=st.v; const d=q('#lDots'); d.textContent='';
+  for(let i=1;i<=10;i++){ const e=document.createElement('i'); e.textContent=(i===5||i===10)?'🎁':i; if(i<=st.v) e.className='on'; else if(i===5||i===10) e.className='gift'; d.appendChild(e); }
+  q('#lRedeem').style.display=st.v>=10?'block':'none';
+  q('#bStory').classList.toggle('on',st.story); q('#bFive').classList.toggle('on',st.fl.length>=5); q('#bTen').classList.toggle('on',st.fl.length>=10);
+  q('#lFl').textContent=st.fl.length; const c=q('#lFlav'); c.textContent='';
+  FLV.forEach(f=>{ const b=document.createElement('button'); b.type='button'; b.textContent=f; b.setAttribute('aria-pressed',st.fl.includes(f)?'true':'false');
+    b.addEventListener('click',()=>{ if(st.fl.includes(f)) return; ask({act:'flavour',f}); }); c.appendChild(b); });
+}
+function ask(p){ pending=p; q('#lPin').style.display='flex'; q('#lPinIn').value=''; q('#lPinIn').focus(); q('#lMsg').textContent='Staff: enter PIN to confirm.'; q('#lMsg').style.color=''; }
+function done(){
+  const p=pending; pending=null; q('#lPin').style.display='none';
+  if(p.act==='visit'){ if(st.v<10) st.v++; q('#lMsg').textContent=st.v===5?'5 visits! Free dry fruit topping today.':st.v===10?'10 visits! Free single scoop. Tap Redeem.':'Visit added.'; }
+  if(p.act==='redeem'){ st.v=0; q('#lMsg').textContent='Reward redeemed. Card reset.'; }
+  if(p.act==='story'){ st.story=true; q('#lMsg').textContent='Badge unlocked: Mastani Insider.'; }
+  if(p.act==='flavour'){ st.fl.push(p.f); q('#lMsg').textContent=p.f+' stamped.'; }
+  q('#lMsg').style.color='var(--pista)'; save(); paint();
+}
+document.querySelectorAll('#loyal [data-act]').forEach(b=>b.addEventListener('click',()=>ask({act:b.dataset.act})));
+q('#lPinOk').addEventListener('click',()=>{ if(!pending) return; if(q('#lPinIn').value===PIN) done(); else { q('#lMsg').textContent='Wrong PIN.'; q('#lMsg').style.color='#b3261e'; } });
+paint();
+})();
+</script>
+</body>
+</html>
