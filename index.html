@@ -343,19 +343,16 @@ hi:{title:'फोटो फ्रेम',intro:'अपनी मस्तान�
 };
 let fCv=null;
 function renderFrame(){ const p=P[lang]; document.querySelectorAll('[data-p]').forEach(e=>e.textContent=p[e.dataset.p]); if(fCv) $('#fPickTxt').textContent=p.again; }
+const FR=new Image(); FR.src='frame.webp';
 function buildFrame(img){
   const c=document.createElement('canvas'), W=c.width=1080, H=c.height=1920, k=c.getContext('2d');
-  k.fillStyle='#3a2114'; k.fillRect(0,0,W,H);
-  const s=Math.max(W/img.width,H/img.height), w=img.width*s, h=img.height*s; k.drawImage(img,(W-w)/2,(H-h)/2,w,h);
-  k.fillStyle='#3a2114'; k.beginPath(); k.moveTo(0,0); k.lineTo(W,0); k.lineTo(W,380); k.quadraticCurveTo(W/2,470,0,380); k.fill();
-  let g=k.createLinearGradient(0,H-560,0,H); g.addColorStop(0,'rgba(42,22,8,0)'); g.addColorStop(1,'rgba(42,22,8,.9)'); k.fillStyle=g; k.fillRect(0,H-560,W,560);
-  k.strokeStyle='#fff7ea'; k.lineWidth=10; k.beginPath(); k.roundRect(34,34,W-68,H-68,46); k.stroke();
-  k.strokeStyle='#f59e0b'; k.lineWidth=5; k.beginPath(); k.roundRect(54,54,W-108,H-108,34); k.stroke();
-  [['#f8b133',-70],['#f48fb1',0],['#9ccc65',70]].forEach(v=>{ k.fillStyle=v[0]; k.beginPath(); k.arc(W/2+v[1],150-(v[1]?0:34),44,0,7); k.fill(); });
-  k.textAlign='center'; k.fillStyle='#fff7ea'; k.font='800 96px system-ui,sans-serif'; k.fillText('KHATRI BANDHU',W/2,300);
-  k.fillStyle='#f8c56a'; k.font='600 42px system-ui,sans-serif'; k.fillText('Pot Ice Cream & Mastani · Sus Road, Pune',W/2,366);
-  k.fillStyle='#f59e0b'; k.beginPath(); k.roundRect(W/2-400,H-250,800,110,55); k.fill();
-  k.fillStyle='#2a1608'; k.font='800 56px system-ui,sans-serif'; k.fillText('@khatribandhu_susroad',W/2,H-176);
+  k.fillStyle='#fff3e0'; k.fillRect(0,0,W,H);
+  const X0=95,Y0=295,BW=878,BH=1170, s=Math.max(BW/img.width,BH/img.height), w=img.width*s, h=img.height*s;
+  k.save(); k.beginPath(); k.rect(X0,Y0,BW,BH); k.clip(); k.drawImage(img,X0+(BW-w)/2,Y0+(BH-h)/2,w,h); k.restore();
+  if(FR.complete&&FR.naturalWidth){ k.drawImage(FR,0,0,W,H); }
+  else{ k.strokeStyle='#f59e0b'; k.lineWidth=14; k.strokeRect(X0,Y0,BW,BH); k.textAlign='center'; k.fillStyle='#2a1608'; k.font='800 56px system-ui,sans-serif'; k.fillText('@khatribandhu_susroad',W/2,H-176); }
+  k.textAlign='center'; k.fillStyle='#3a2114'; k.font='800 62px system-ui,sans-serif'; k.fillText('KHATRI BANDHU',W/2,150);
+  k.fillStyle='#b5651d'; k.font='700 34px system-ui,sans-serif'; k.fillText('Sus Road, Pune',W/2,205);
   return c;
 }
 $('#fFile').addEventListener('change',e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return;
