@@ -39,6 +39,7 @@ h1,h2,p{margin:0}
   <h1 data-t="brand">Khatri Bandhu</h1>
   <p data-t="tag">Pot Ice Cream &amp; Mastani · Sus Road, Pune</p>
 </header>
+<div class="special" id="special"></div>
 
 <style>
 .ig{background:linear-gradient(90deg,#f59e0b,#e1306c 55%,#833ab4);color:#fff}
@@ -82,6 +83,43 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
   </div>
   <div id="toast" role="status"></div>
   <p class="note" data-t="how">On Google: choose your stars, long-press the box, tap Paste, then Post. Your honest opinion is what we want, good or bad.</p>
+</section>
+
+<style>
+.special{display:none;margin-top:14px;background:var(--mango);color:#2a1608;border-radius:14px;padding:12px 16px;font-weight:700;text-align:center}
+.q-opts{display:grid;gap:8px;margin-top:10px}
+.q-opts button{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.q-prog{font-size:13px;color:var(--mute);margin-top:10px}
+.q-res{text-align:center}
+.q-res img{width:100%;max-width:300px;border-radius:16px;margin:12px auto 0;display:block}
+.q-res h3{font-size:22px;margin:10px 0 2px}
+.wa{background:#1faa59;color:#fff}
+.outline{background:transparent;border:1.5px solid var(--line);color:var(--ink);margin-top:8px}
+#orderCard{display:none}
+</style>
+<section class="card" id="quizCard">
+  <h2 data-x="qTitle">Which Mastani are you?</h2>
+  <p class="note" style="margin-top:4px" data-x="qIntro">Four quick taps. Find your match.</p>
+  <div id="quiz"></div>
+</section>
+
+<section class="card">
+  <h2 data-x="waTitle">Party packs and bulk orders</h2>
+  <p class="note" style="margin-top:4px" data-x="waIntro">Birthdays, functions, office treats. Ask us on WhatsApp.</p>
+  <a class="btn wa" id="waBtn" style="margin-top:12px" target="_blank" rel="noopener" data-x="waBtn">Chat on WhatsApp</a>
+</section>
+
+<section class="card" id="orderCard">
+  <h2 data-x="ordTitle">Order from home</h2>
+  <a class="btn outline" id="zBtn" target="_blank" rel="noopener">Zomato</a>
+  <a class="btn outline" id="sBtn" target="_blank" rel="noopener">Swiggy</a>
+</section>
+
+<section class="card">
+  <h2 data-x="fbTitle">Tell the owner</h2>
+  <p class="note" style="margin-top:4px" data-x="fbIntro">Something we should fix or keep doing? This goes privately to the owner, not online.</p>
+  <textarea id="fb" style="min-height:90px"></textarea>
+  <a class="btn outline go" id="fbBtn" aria-disabled="true" target="_blank" rel="noopener" data-x="fbBtn">Send privately on WhatsApp</a>
 </section>
 
 </main>
@@ -170,7 +208,94 @@ go.addEventListener('click',()=>{
     document.body.appendChild(h); h.select(); h.setSelectionRange(0,t.length); ok=document.execCommand('copy'); h.remove(); }catch(e){} }
   toast.textContent= ok ? L[lang].ui.ok : L[lang].ui.no;
 });
-render();
+/* ---- Owner settings: edit these lines only ---- */
+const WA='919657611010';
+const SPECIAL={en:'',mr:'',hi:''};          // today's special; leave empty to hide
+const ORDER={zomato:'',swiggy:''};          // paste outlet links; leave empty to hide
+/* ---------------------------------------------- */
+const X={
+en:{qTitle:'Which Mastani are you?',qIntro:'Four quick taps. Find your match.',waTitle:'Party packs and bulk orders',waIntro:'Birthdays, functions, office treats. Ask us on WhatsApp.',waBtn:'Chat on WhatsApp',
+  ordTitle:'Order from home',fbTitle:'Tell the owner',fbIntro:'Something we should fix or keep doing? This goes privately to the owner, not online.',fbBtn:'Send privately on WhatsApp',fbPh:'Type your message here.',
+  waMsg:'Hi Khatri Bandhu Sus Road, I would like to ask about a party pack / bulk order.',fbMsg:'Feedback for Khatri Bandhu Sus Road: ',
+  of:'Question %a of %b',youAre:'You are a',share:'Share my result',again:'Play again',saveHint:'Long-press the picture to save it, then post it to your story and tag us.',
+  q:[['Pick your vibe',['Sunny and fruity','Rich and nutty','Royal and classic','Soft and mellow']],
+     ['Ideal weekend',['Road trip','Catching up with friends','Family function','Movie at home']],
+     ['How sweet?',['Full sweet','Balanced','Rich','Mild']],
+     ['Best topping',['Fruit pieces','Pista flakes','Dry fruits','An extra scoop']]],
+  r:[['Mango Mastani','Bright, cheerful, and everyone\'s favourite.'],['Pista Mastani','Cool, classy, and quietly rich.'],['Kesar Dry Fruit Mastani','Grand, generous, and full of flavour.'],['Sitaphal Mastani','Gentle, comforting, and one of a kind.']]},
+mr:{qTitle:'तुम्ही कोणती मस्तानी आहात?',qIntro:'चार झटपट टॅप. तुमची जोडी शोधा.',waTitle:'पार्टी पॅक आणि बल्क ऑर्डर',waIntro:'वाढदिवस, कार्यक्रम, ऑफिस ट्रीट. WhatsApp वर विचारा.',waBtn:'WhatsApp वर चॅट करा',
+  ordTitle:'घरबसल्या ऑर्डर करा',fbTitle:'मालकांना सांगा',fbIntro:'काही सुधारायला हवं किंवा काही आवडलं? हे फक्त मालकांपर्यंत जातं, ऑनलाइन दिसत नाही.',fbBtn:'WhatsApp वर खाजगी पाठवा',fbPh:'तुमचा संदेश इथे लिहा.',
+  waMsg:'नमस्कार खत्री बंधू सुस रोड, मला पार्टी पॅक / बल्क ऑर्डरबद्दल विचारायचं आहे.',fbMsg:'खत्री बंधू सुस रोडसाठी अभिप्राय: ',
+  of:'प्रश्न %a / %b',youAre:'तुम्ही आहात',share:'माझा निकाल शेअर करा',again:'पुन्हा खेळा',saveHint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका आणि आम्हाला टॅग करा.',
+  q:[['तुमचा मूड निवडा',['फ्रेश आणि फ्रूटी','रिच आणि नटी','शाही आणि क्लासिक','हलका आणि शांत']],
+     ['आवडता वीकेंड',['रोड ट्रिप','मित्रांसोबत गप्पा','फॅमिली फंक्शन','घरी मूव्ही']],
+     ['किती गोड?',['एकदम गोड','बॅलन्स्ड','रिच','हलकं गोड']],
+     ['आवडतं टॉपिंग',['फळांचे तुकडे','पिस्त्याचे काप','ड्रायफ्रूट्स','एक एक्स्ट्रा स्कूप']]],
+  r:[['मँगो मस्तानी','फ्रेश, आनंदी आणि सगळ्यांची आवडती.'],['पिस्ता मस्तानी','कूल, क्लासी आणि रिच.'],['केशर ड्रायफ्रूट मस्तानी','शाही, भरपूर आणि चवदार.'],['सीताफळ मस्तानी','हळुवार, सुखद आणि एकदम वेगळी.']]},
+hi:{qTitle:'आप कौन सी मस्तानी हैं?',qIntro:'चार झटपट टैप। अपनी जोड़ी ढूंढें।',waTitle:'पार्टी पैक और बल्क ऑर्डर',waIntro:'जन्मदिन, फंक्शन, ऑफिस ट्रीट। WhatsApp पर पूछें।',waBtn:'WhatsApp पर चैट करें',
+  ordTitle:'घर बैठे ऑर्डर करें',fbTitle:'मालिक को बताएं',fbIntro:'कुछ सुधारना चाहिए या कुछ अच्छा लगा? यह सिर्फ मालिक तक जाता है, ऑनलाइन नहीं दिखता।',fbBtn:'WhatsApp पर निजी भेजें',fbPh:'अपना संदेश यहां लिखें।',
+  waMsg:'नमस्ते खत्री बंधू सुस रोड, मुझे पार्टी पैक / बल्क ऑर्डर के बारे में पूछना है।',fbMsg:'खत्री बंधू सुस रोड के लिए फीडबैक: ',
+  of:'सवाल %a / %b',youAre:'आप हैं',share:'मेरा रिज़ल्ट शेयर करें',again:'फिर खेलें',saveHint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।',
+  q:[['अपना मूड चुनें',['फ्रेश और फ्रूटी','रिच और नटी','शाही और क्लासिक','हल्का और शांत']],
+     ['पसंदीदा वीकेंड',['रोड ट्रिप','दोस्तों के साथ गपशप','फैमिली फंक्शन','घर पर मूवी']],
+     ['कितना मीठा?',['पूरा मीठा','बैलेंस्ड','रिच','हल्का मीठा']],
+     ['पसंदीदा टॉपिंग',['फलों के टुकड़े','पिस्ता फ्लेक्स','ड्राई फ्रूट्स','एक एक्स्ट्रा स्कूप']]],
+  r:[['मैंगो मस्तानी','फ्रेश, खुशमिज़ाज और सबकी पसंदीदा।'],['पिस्ता मस्तानी','कूल, क्लासी और रिच।'],['केसर ड्राई फ्रूट मस्तानी','शाही, भरपूर और ज़ायकेदार।'],['सीताफल मस्तानी','नरम, सुकून भरी और सबसे अलग।']]}
+};
+const RCOL=[['#f8b133','#fff3d6'],['#7fb45a','#eef7e4'],['#e8a23a','#fff0d9'],['#c9b48a','#f7f0e2']];
+let qi=0, score=[0,0,0,0], done=-1;
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+function el(tag,cls,txt){const e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+function drawCard(cv,i){
+  const x=X[lang], c=cv.getContext('2d'), W=cv.width=720, H=cv.height=900;
+  c.fillStyle=RCOL[i][1]; c.fillRect(0,0,W,H);
+  c.fillStyle='#3a2114'; c.fillRect(0,0,W,150);
+  c.textAlign='center'; c.fillStyle='#fff7ea'; c.font='800 52px system-ui,sans-serif'; c.fillText(L[lang].ui.brand,W/2,95);
+  c.fillStyle=RCOL[i][0]; c.beginPath(); c.arc(W/2,400,150,0,7); c.fill();
+  c.fillStyle='#fff'; [[-45,350,58],[50,345,62],[0,300,55]].forEach(v=>{c.beginPath(); c.arc(W/2+v[0],v[1],v[2],0,7); c.fill();});
+  c.fillStyle='#c8733a'; c.beginPath(); c.moveTo(W/2-120,395); c.lineTo(W/2+120,395); c.quadraticCurveTo(W/2+100,540,W/2,545); c.quadraticCurveTo(W/2-100,540,W/2-120,395); c.fill();
+  c.fillStyle='#7a5f50'; c.font='600 34px system-ui,sans-serif'; c.fillText(x.youAre,W/2,640);
+  c.fillStyle='#3a2114'; let fs=58; c.font='800 '+fs+'px system-ui,sans-serif';
+  while(c.measureText(x.r[i][0]).width>W-60&&fs>30){fs-=4; c.font='800 '+fs+'px system-ui,sans-serif';}
+  c.fillText(x.r[i][0],W/2,715);
+  c.fillStyle='#f59e0b'; c.fillRect(0,H-100,W,100);
+  c.fillStyle='#2a1608'; c.font='700 36px system-ui,sans-serif'; c.fillText('@khatribandhu_susroad',W/2,H-38);
+}
+function renderQuiz(){
+  const x=X[lang], box=$('#quiz'); box.textContent='';
+  if(done>=0){
+    const w=el('div','q-res'), cv=el('canvas'); drawCard(cv,done);
+    const im=el('img'); im.alt=x.r[done][0]; try{ im.src=cv.toDataURL('image/png'); }catch(e){}
+    w.appendChild(im); w.appendChild(el('h3',null,x.r[done][0])); w.appendChild(el('p','note',x.r[done][1]));
+    const sh=el('button','btn go',x.share); sh.type='button'; sh.style.marginTop='12px';
+    const hint=el('p','note',x.saveHint);
+    sh.addEventListener('click',()=>{ cv.toBlob(async b=>{ try{ const f=new File([b],'my-mastani.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:x.youAre+' '+x.r[done][0]+' @khatribandhu_susroad'}); return; } }catch(e){}
+      hint.style.fontWeight='700'; }); });
+    const ag=el('button','btn outline',x.again); ag.type='button';
+    ag.addEventListener('click',()=>{ qi=0; score=[0,0,0,0]; done=-1; renderQuiz(); });
+    w.appendChild(sh); w.appendChild(hint); w.appendChild(ag); box.appendChild(w); return;
+  }
+  const q=x.q[qi]; box.appendChild(el('div','step',q[0]));
+  const o=el('div','q-opts');
+  q[1].forEach((t,i)=>{ const b=el('button',null,t); b.type='button';
+    b.addEventListener('click',()=>{ score[i]+=1; qi++; if(qi>=x.q.length){ done=score.indexOf(Math.max(...score)); } renderQuiz(); }); o.appendChild(b); });
+  box.appendChild(o); box.appendChild(el('div','q-prog',x.of.replace('%a',qi+1).replace('%b',x.q.length)));
+}
+function fbSync(){ const t=$('#fb').value.trim(), b=$('#fbBtn'); b.setAttribute('aria-disabled',t?'false':'true'); b.href=wa(X[lang].fbMsg+t); }
+function renderExtra(){
+  const x=X[lang];
+  document.querySelectorAll('[data-x]').forEach(e=>e.textContent=x[e.dataset.x]);
+  const sp=$('#special'); sp.textContent=SPECIAL[lang]||SPECIAL.en; sp.style.display=sp.textContent?'block':'none';
+  $('#waBtn').href=wa(x.waMsg); $('#fb').placeholder=x.fbPh; fbSync();
+  $('#zBtn').href=ORDER.zomato; $('#zBtn').style.display=ORDER.zomato?'block':'none';
+  $('#sBtn').href=ORDER.swiggy; $('#sBtn').style.display=ORDER.swiggy?'block':'none';
+  $('#orderCard').style.display=(ORDER.zomato||ORDER.swiggy)?'block':'none';
+  renderQuiz();
+}
+$('#fb').addEventListener('input',fbSync);
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',renderExtra));
+render(); renderExtra();
 </script>
 </body>
 </html>
