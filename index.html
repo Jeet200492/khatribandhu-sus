@@ -87,20 +87,29 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
 
 <style>
 .special{display:none;margin-top:14px;background:var(--mango);color:#2a1608;border-radius:14px;padding:12px 16px;font-weight:700;text-align:center}
-.q-opts{display:grid;gap:8px;margin-top:10px}
-.q-opts button{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
-.q-prog{font-size:13px;color:var(--mute);margin-top:10px}
-.q-res{text-align:center}
-.q-res img{width:100%;max-width:300px;border-radius:16px;margin:12px auto 0;display:block}
-.q-res h3{font-size:22px;margin:10px 0 2px}
+.g-bar{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
+.g-wrap{position:relative;margin-top:8px}
+#game{width:100%;aspect-ratio:1;display:block;border-radius:14px;background:#3a2114;touch-action:none}
+.g-over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px;border-radius:14px;background:rgba(42,22,8,.82);text-align:center;overflow:auto}
+.g-over #gMsg{color:#fff7ea;font-weight:800;font-size:22px}
+.g-over .outline{color:#fff7ea;margin-top:0}
+.g-over img{width:60%;margin:0 auto;border-radius:10px}
+.g-over .note{color:#f3dcc0;margin-top:0}
+.g-pad{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+.g-pad div{display:flex;gap:64px}
+.g-pad button{width:56px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-size:18px;cursor:pointer}
 .wa{background:#1faa59;color:#fff}
 .outline{background:transparent;border:1.5px solid var(--line);color:var(--ink);margin-top:8px}
 #orderCard{display:none}
 </style>
-<section class="card" id="quizCard">
-  <h2 data-x="qTitle">Which Mastani are you?</h2>
-  <p class="note" style="margin-top:4px" data-x="qIntro">Four quick taps. Find your match.</p>
-  <div id="quiz"></div>
+<section class="card" id="gameCard">
+  <h2 data-g="title">Mastani Snake</h2>
+  <p class="note" style="margin-top:4px" data-g="intro">Swipe to steer. Catch the flavours, don't bite your tail.</p>
+  <div class="g-bar"><span><span data-g="score">Score</span>: <b id="gScore">0</b></span><span><span data-g="best">Best</span>: <b id="gBest">0</b></span></div>
+  <div class="g-wrap"><canvas id="game" width="640" height="640"></canvas>
+    <div class="g-over" id="gOver"><div id="gMsg"></div><button type="button" class="btn go" id="gStart">Start</button>
+      <button type="button" class="btn outline" id="gShare" style="display:none">Share my score</button><img id="gImg" alt="" style="display:none"><p class="note" id="gHint" style="display:none"></p></div></div>
+  <div class="g-pad"><button type="button" data-d="0,-1" aria-label="Up">▲</button><div><button type="button" data-d="-1,0" aria-label="Left">◀</button><button type="button" data-d="1,0" aria-label="Right">▶</button></div><button type="button" data-d="0,1" aria-label="Down">▼</button></div>
 </section>
 
 <section class="card">
@@ -111,8 +120,8 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
 
 <section class="card" id="orderCard">
   <h2 data-x="ordTitle">Order from home</h2>
-  <a class="btn outline" id="zBtn" target="_blank" rel="noopener">Zomato</a>
-  <a class="btn outline" id="sBtn" target="_blank" rel="noopener">Swiggy</a>
+  <a class="btn outline" id="zBtn" target="_blank" rel="noopener">Order on Zomato</a>
+  <a class="btn outline" id="sBtn" target="_blank" rel="noopener">Order on Swiggy</a>
 </section>
 
 <section class="card">
@@ -211,77 +220,87 @@ go.addEventListener('click',()=>{
 /* ---- Owner settings: edit these lines only ---- */
 const WA='919657611010';
 const SPECIAL={en:'',mr:'',hi:''};          // today's special; leave empty to hide
-const ORDER={zomato:'',swiggy:''};          // paste outlet links; leave empty to hide
+const ORDER={zomato:'https://zomato.onelink.me/xqzv/32us8jj3',swiggy:''};          // paste outlet links; leave empty to hide
 /* ---------------------------------------------- */
 const X={
 en:{qTitle:'Which Mastani are you?',qIntro:'Four quick taps. Find your match.',waTitle:'Party packs and bulk orders',waIntro:'Birthdays, functions, office treats. Ask us on WhatsApp.',waBtn:'Chat on WhatsApp',
   ordTitle:'Order from home',fbTitle:'Tell the owner',fbIntro:'Something we should fix or keep doing? This goes privately to the owner, not online.',fbBtn:'Send privately on WhatsApp',fbPh:'Type your message here.',
   waMsg:'Hi Khatri Bandhu Sus Road, I would like to ask about a party pack / bulk order.',fbMsg:'Feedback for Khatri Bandhu Sus Road: ',
-  of:'Question %a of %b',youAre:'You are a',share:'Share my result',again:'Play again',saveHint:'Long-press the picture to save it, then post it to your story and tag us.',
-  q:[['Pick your vibe',['Sunny and fruity','Rich and nutty','Royal and classic','Soft and mellow']],
-     ['Ideal weekend',['Road trip','Catching up with friends','Family function','Movie at home']],
-     ['How sweet?',['Full sweet','Balanced','Rich','Mild']],
-     ['Best topping',['Fruit pieces','Pista flakes','Dry fruits','An extra scoop']]],
-  r:[['Mango Mastani','Bright, cheerful, and everyone\'s favourite.'],['Pista Mastani','Cool, classy, and quietly rich.'],['Kesar Dry Fruit Mastani','Grand, generous, and full of flavour.'],['Sitaphal Mastani','Gentle, comforting, and one of a kind.']]},
+  of:'Question %a of %b',youAre:'You are a',share:'Share my result',again:'Play again',saveHint:'Long-press the picture to save it, then post it to your story and tag us.',},
 mr:{qTitle:'तुम्ही कोणती मस्तानी आहात?',qIntro:'चार झटपट टॅप. तुमची जोडी शोधा.',waTitle:'पार्टी पॅक आणि बल्क ऑर्डर',waIntro:'वाढदिवस, कार्यक्रम, ऑफिस ट्रीट. WhatsApp वर विचारा.',waBtn:'WhatsApp वर चॅट करा',
   ordTitle:'घरबसल्या ऑर्डर करा',fbTitle:'मालकांना सांगा',fbIntro:'काही सुधारायला हवं किंवा काही आवडलं? हे फक्त मालकांपर्यंत जातं, ऑनलाइन दिसत नाही.',fbBtn:'WhatsApp वर खाजगी पाठवा',fbPh:'तुमचा संदेश इथे लिहा.',
   waMsg:'नमस्कार खत्री बंधू सुस रोड, मला पार्टी पॅक / बल्क ऑर्डरबद्दल विचारायचं आहे.',fbMsg:'खत्री बंधू सुस रोडसाठी अभिप्राय: ',
-  of:'प्रश्न %a / %b',youAre:'तुम्ही आहात',share:'माझा निकाल शेअर करा',again:'पुन्हा खेळा',saveHint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका आणि आम्हाला टॅग करा.',
-  q:[['तुमचा मूड निवडा',['फ्रेश आणि फ्रूटी','रिच आणि नटी','शाही आणि क्लासिक','हलका आणि शांत']],
-     ['आवडता वीकेंड',['रोड ट्रिप','मित्रांसोबत गप्पा','फॅमिली फंक्शन','घरी मूव्ही']],
-     ['किती गोड?',['एकदम गोड','बॅलन्स्ड','रिच','हलकं गोड']],
-     ['आवडतं टॉपिंग',['फळांचे तुकडे','पिस्त्याचे काप','ड्रायफ्रूट्स','एक एक्स्ट्रा स्कूप']]],
-  r:[['मँगो मस्तानी','फ्रेश, आनंदी आणि सगळ्यांची आवडती.'],['पिस्ता मस्तानी','कूल, क्लासी आणि रिच.'],['केशर ड्रायफ्रूट मस्तानी','शाही, भरपूर आणि चवदार.'],['सीताफळ मस्तानी','हळुवार, सुखद आणि एकदम वेगळी.']]},
+  of:'प्रश्न %a / %b',youAre:'तुम्ही आहात',share:'माझा निकाल शेअर करा',again:'पुन्हा खेळा',saveHint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका आणि आम्हाला टॅग करा.',},
 hi:{qTitle:'आप कौन सी मस्तानी हैं?',qIntro:'चार झटपट टैप। अपनी जोड़ी ढूंढें।',waTitle:'पार्टी पैक और बल्क ऑर्डर',waIntro:'जन्मदिन, फंक्शन, ऑफिस ट्रीट। WhatsApp पर पूछें।',waBtn:'WhatsApp पर चैट करें',
   ordTitle:'घर बैठे ऑर्डर करें',fbTitle:'मालिक को बताएं',fbIntro:'कुछ सुधारना चाहिए या कुछ अच्छा लगा? यह सिर्फ मालिक तक जाता है, ऑनलाइन नहीं दिखता।',fbBtn:'WhatsApp पर निजी भेजें',fbPh:'अपना संदेश यहां लिखें।',
   waMsg:'नमस्ते खत्री बंधू सुस रोड, मुझे पार्टी पैक / बल्क ऑर्डर के बारे में पूछना है।',fbMsg:'खत्री बंधू सुस रोड के लिए फीडबैक: ',
-  of:'सवाल %a / %b',youAre:'आप हैं',share:'मेरा रिज़ल्ट शेयर करें',again:'फिर खेलें',saveHint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।',
-  q:[['अपना मूड चुनें',['फ्रेश और फ्रूटी','रिच और नटी','शाही और क्लासिक','हल्का और शांत']],
-     ['पसंदीदा वीकेंड',['रोड ट्रिप','दोस्तों के साथ गपशप','फैमिली फंक्शन','घर पर मूवी']],
-     ['कितना मीठा?',['पूरा मीठा','बैलेंस्ड','रिच','हल्का मीठा']],
-     ['पसंदीदा टॉपिंग',['फलों के टुकड़े','पिस्ता फ्लेक्स','ड्राई फ्रूट्स','एक एक्स्ट्रा स्कूप']]],
-  r:[['मैंगो मस्तानी','फ्रेश, खुशमिज़ाज और सबकी पसंदीदा।'],['पिस्ता मस्तानी','कूल, क्लासी और रिच।'],['केसर ड्राई फ्रूट मस्तानी','शाही, भरपूर और ज़ायकेदार।'],['सीताफल मस्तानी','नरम, सुकून भरी और सबसे अलग।']]}
+  of:'सवाल %a / %b',youAre:'आप हैं',share:'मेरा रिज़ल्ट शेयर करें',again:'फिर खेलें',saveHint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।',}
 };
-const RCOL=[['#f8b133','#fff3d6'],['#7fb45a','#eef7e4'],['#e8a23a','#fff0d9'],['#c9b48a','#f7f0e2']];
-let qi=0, score=[0,0,0,0], done=-1;
+const G={
+en:{title:'Mastani Snake',intro:"Swipe to steer. Catch the flavours, don't bite your tail.",score:'Score',best:'Best',start:'Start',again:'Play again',over:'Game over',share:'Share my score',card:'I scored',hint:'Long-press the picture to save it, then post it to your story and tag us.'},
+mr:{title:'मस्तानी स्नेक',intro:'स्वाइप करून वळवा. फ्लेवर पकडा, स्वतःच्या शेपटीला चावू नका.',score:'स्कोअर',best:'बेस्ट',start:'सुरू करा',again:'पुन्हा खेळा',over:'गेम ओव्हर',share:'माझा स्कोअर शेअर करा',card:'माझा स्कोअर',hint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका आणि आम्हाला टॅग करा.'},
+hi:{title:'मस्तानी स्नेक',intro:'स्वाइप करके मोड़ें। फ्लेवर पकड़ें, अपनी पूंछ न काटें।',score:'स्कोर',best:'बेस्ट',start:'शुरू करें',again:'फिर खेलें',over:'गेम ओवर',share:'मेरा स्कोर शेयर करें',card:'मेरा स्कोर',hint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें और हमें टैग करें।'}
+};
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-function el(tag,cls,txt){const e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
-function drawCard(cv,i){
-  const x=X[lang], c=cv.getContext('2d'), W=cv.width=720, H=cv.height=900;
-  c.fillStyle=RCOL[i][1]; c.fillRect(0,0,W,H);
-  c.fillStyle='#3a2114'; c.fillRect(0,0,W,150);
-  c.textAlign='center'; c.fillStyle='#fff7ea'; c.font='800 52px system-ui,sans-serif'; c.fillText(L[lang].ui.brand,W/2,95);
-  c.fillStyle=RCOL[i][0]; c.beginPath(); c.arc(W/2,400,150,0,7); c.fill();
-  c.fillStyle='#fff'; [[-45,350,58],[50,345,62],[0,300,55]].forEach(v=>{c.beginPath(); c.arc(W/2+v[0],v[1],v[2],0,7); c.fill();});
-  c.fillStyle='#c8733a'; c.beginPath(); c.moveTo(W/2-120,395); c.lineTo(W/2+120,395); c.quadraticCurveTo(W/2+100,540,W/2,545); c.quadraticCurveTo(W/2-100,540,W/2-120,395); c.fill();
-  c.fillStyle='#7a5f50'; c.font='600 34px system-ui,sans-serif'; c.fillText(x.youAre,W/2,640);
-  c.fillStyle='#3a2114'; let fs=58; c.font='800 '+fs+'px system-ui,sans-serif';
-  while(c.measureText(x.r[i][0]).width>W-60&&fs>30){fs-=4; c.font='800 '+fs+'px system-ui,sans-serif';}
-  c.fillText(x.r[i][0],W/2,715);
-  c.fillStyle='#f59e0b'; c.fillRect(0,H-100,W,100);
-  c.fillStyle='#2a1608'; c.font='700 36px system-ui,sans-serif'; c.fillText('@khatribandhu_susroad',W/2,H-38);
+const cv=$('#game'), cx=cv.getContext('2d'), N=16, C=cv.width/N, FOOD=['🥭','🍨','🍓','🥥','🍫','🍧'];
+let snake,dir,nd,food,gScore=0,gBest=0,timer=null,playing=false,played=false;
+try{ gBest=+localStorage.getItem('kbSnakeBest')||0; }catch(e){}
+function place(){ do{ food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N),e:pick(FOOD)}; }while(snake.some(s=>s.x===food.x&&s.y===food.y)); }
+function draw(){
+  cx.fillStyle='#3a2114'; cx.fillRect(0,0,cv.width,cv.height);
+  cx.fillStyle='rgba(255,247,234,.05)'; for(let x=0;x<N;x++)for(let y=0;y<N;y++) if((x+y)%2) cx.fillRect(x*C,y*C,C,C);
+  if(!snake) return;
+  cx.fillStyle='rgba(255,247,234,.9)'; cx.beginPath(); cx.arc(food.x*C+C/2,food.y*C+C/2,C*0.48,0,7); cx.fill();
+  cx.fillStyle='#3a2114'; cx.font=(C*0.7)+'px serif'; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(food.e,food.x*C+C/2,food.y*C+C/2+2);
+  snake.forEach((s,i)=>{ cx.fillStyle=i?(i%2?'#f8b133':'#f4a6c0'):'#fff7ea'; cx.beginPath(); cx.arc(s.x*C+C/2,s.y*C+C/2,C*0.46,0,7); cx.fill(); });
+  const h=snake[0]; cx.fillStyle='#3a2114'; cx.beginPath(); cx.arc(h.x*C+C/2+dir.x*C*0.15-dir.y*C*0.15,h.y*C+C/2+dir.y*C*0.15-dir.x*C*0.15,C*0.07,0,7); cx.arc(h.x*C+C/2+dir.x*C*0.15+dir.y*C*0.15,h.y*C+C/2+dir.y*C*0.15+dir.x*C*0.15,C*0.07,0,7); cx.fill();
 }
-function renderQuiz(){
-  const x=X[lang], box=$('#quiz'); box.textContent='';
-  if(done>=0){
-    const w=el('div','q-res'), cv=el('canvas'); drawCard(cv,done);
-    const im=el('img'); im.alt=x.r[done][0]; try{ im.src=cv.toDataURL('image/png'); }catch(e){}
-    w.appendChild(im); w.appendChild(el('h3',null,x.r[done][0])); w.appendChild(el('p','note',x.r[done][1]));
-    const sh=el('button','btn go',x.share); sh.type='button'; sh.style.marginTop='12px';
-    const hint=el('p','note',x.saveHint);
-    sh.addEventListener('click',()=>{ cv.toBlob(async b=>{ try{ const f=new File([b],'my-mastani.png',{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:x.youAre+' '+x.r[done][0]+' @khatribandhu_susroad'}); return; } }catch(e){}
-      hint.style.fontWeight='700'; }); });
-    const ag=el('button','btn outline',x.again); ag.type='button';
-    ag.addEventListener('click',()=>{ qi=0; score=[0,0,0,0]; done=-1; renderQuiz(); });
-    w.appendChild(sh); w.appendChild(hint); w.appendChild(ag); box.appendChild(w); return;
-  }
-  const q=x.q[qi]; box.appendChild(el('div','step',q[0]));
-  const o=el('div','q-opts');
-  q[1].forEach((t,i)=>{ const b=el('button',null,t); b.type='button';
-    b.addEventListener('click',()=>{ score[i]+=1; qi++; if(qi>=x.q.length){ done=score.indexOf(Math.max(...score)); } renderQuiz(); }); o.appendChild(b); });
-  box.appendChild(o); box.appendChild(el('div','q-prog',x.of.replace('%a',qi+1).replace('%b',x.q.length)));
+function step(){
+  dir=nd; const h={x:(snake[0].x+dir.x+N)%N,y:(snake[0].y+dir.y+N)%N};
+  if(snake.some(s=>s.x===h.x&&s.y===h.y)) return end();
+  snake.unshift(h);
+  if(h.x===food.x&&h.y===food.y){ gScore++; $('#gScore').textContent=gScore; place(); clearInterval(timer); timer=setInterval(step,Math.max(85,170-gScore*4)); } else snake.pop();
+  draw();
 }
+function start(){
+  snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}]; dir=nd={x:1,y:0}; gScore=0; $('#gScore').textContent=0; place();
+  $('#gOver').style.display='none'; playing=true; played=true; clearInterval(timer); timer=setInterval(step,170); draw();
+}
+function scoreCard(){
+  const c=document.createElement('canvas'), W=c.width=720, H=c.height=900, k=c.getContext('2d'), g=G[lang];
+  k.fillStyle='#fff3d6'; k.fillRect(0,0,W,H); k.fillStyle='#3a2114'; k.fillRect(0,0,W,150);
+  k.textAlign='center'; k.fillStyle='#fff7ea'; k.font='800 52px system-ui,sans-serif'; k.fillText(L[lang].ui.brand,W/2,95);
+  k.font='150px serif'; k.fillText('🍨',W/2,340);
+  k.fillStyle='#7a5f50'; k.font='600 38px system-ui,sans-serif'; k.fillText(g.card,W/2,470);
+  k.fillStyle='#e07b00'; k.font='800 190px system-ui,sans-serif'; k.fillText(gScore,W/2,650);
+  k.fillStyle='#3a2114'; k.font='800 46px system-ui,sans-serif'; k.fillText(g.title,W/2,740);
+  k.fillStyle='#f59e0b'; k.fillRect(0,H-100,W,100); k.fillStyle='#2a1608'; k.font='700 36px system-ui,sans-serif'; k.fillText('@khatribandhu_susroad',W/2,H-38);
+  return c;
+}
+function end(){
+  playing=false; clearInterval(timer);
+  if(gScore>gBest){ gBest=gScore; try{ localStorage.setItem('kbSnakeBest',gBest); }catch(e){} }
+  renderGame(true);
+}
+function renderGame(over){
+  const g=G[lang];
+  document.querySelectorAll('[data-g]').forEach(e=>e.textContent=g[e.dataset.g]);
+  $('#gBest').textContent=gBest; $('#gStart').textContent=played?g.again:g.start; $('#gShare').textContent=g.share; $('#gHint').textContent=g.hint;
+  if(playing) return;
+  $('#gOver').style.display='flex'; $('#gMsg').textContent=played?(g.over+' · '+g.score+': '+gScore):'';
+  $('#gShare').style.display=(played&&gScore>0)?'block':'none'; if(over){ $('#gImg').style.display='none'; $('#gHint').style.display='none'; }
+}
+function turn(x,y){ if(!playing) return; if(x===-dir.x&&y===-dir.y) return; nd={x,y}; }
+$('#gStart').addEventListener('click',start);
+$('#gShare').addEventListener('click',()=>{ const c=scoreCard(); c.toBlob(async b=>{
+  try{ const f=new File([b],'mastani-snake.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:G[lang].card+' '+gScore+' · '+G[lang].title+' @khatribandhu_susroad'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ $('#gImg').src=c.toDataURL('image/png'); $('#gImg').style.display='block'; $('#gHint').style.display='block'; }catch(e){} }); });
+document.querySelectorAll('.g-pad button').forEach(b=>b.addEventListener('click',()=>{ const d=b.dataset.d.split(','); turn(+d[0],+d[1]); }));
+document.addEventListener('keydown',e=>{ const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]; if(m&&playing){ e.preventDefault(); turn(m[0],m[1]); } });
+let ts=null;
+cv.addEventListener('touchstart',e=>{ ts=e.touches[0]; },{passive:true});
+cv.addEventListener('touchmove',e=>{ if(!ts) return; const t=e.touches[0], dx=t.clientX-ts.clientX, dy=t.clientY-ts.clientY;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<18) return; Math.abs(dx)>Math.abs(dy)?turn(dx>0?1:-1,0):turn(0,dy>0?1:-1); ts=t; },{passive:true});
 function fbSync(){ const t=$('#fb').value.trim(), b=$('#fbBtn'); b.setAttribute('aria-disabled',t?'false':'true'); b.href=wa(X[lang].fbMsg+t); }
 function renderExtra(){
   const x=X[lang];
@@ -291,7 +310,7 @@ function renderExtra(){
   $('#zBtn').href=ORDER.zomato; $('#zBtn').style.display=ORDER.zomato?'block':'none';
   $('#sBtn').href=ORDER.swiggy; $('#sBtn').style.display=ORDER.swiggy?'block':'none';
   $('#orderCard').style.display=(ORDER.zomato||ORDER.swiggy)?'block':'none';
-  renderQuiz();
+  renderGame();
 }
 $('#fb').addEventListener('input',fbSync);
 document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',renderExtra));
