@@ -126,7 +126,7 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
   <label class="btn go arrow f-pick"><span id="fPickTxt" data-p="pick">Take or choose a photo</span><input type="file" id="fFile" accept="image/*"></label>
   <img id="fOut" alt="">
   <div id="fAfter"><button type="button" class="btn go" id="fShare" style="margin-top:12px" data-p="share">Share to Instagram</button>
-    <p class="note" data-p="tip">In Instagram, add the @khatribandhu_susroad mention sticker so we can reshare you.</p><p class="note" id="fHint" style="display:none;font-weight:700" data-p="hint"></p></div>
+    <p class="note" data-p="tip">In Instagram, add the @khatribandhu_susroad mention sticker so we can reshare you.</p><p class="note" id="fCopied" style="display:none;font-weight:700;color:var(--pista)" data-p="copied"></p><p class="note" id="fHint" style="display:none;font-weight:700" data-p="hint"></p></div>
 </section>
 
 
@@ -379,9 +379,9 @@ $('#gShare').addEventListener('click',()=>{ const c=scoreCard(); c.toBlob(async 
 cv.addEventListener('pointerdown',e=>{ e.preventDefault(); drop(); });
 document.addEventListener('keydown',e=>{ if(e.code==='Space'&&playing){ e.preventDefault(); drop(); } });
 const P={
-en:{title:'Photo frame',intro:'Snap your Mastani or a selfie. We add the Khatri Bandhu frame, you post it.',pick:'Take or choose a photo',again:'Change photo',share:'Share to Instagram',tip:'In Instagram, add the @khatribandhu_susroad mention sticker so we can reshare you.',hint:'Long-press the picture to save it, then post it to your story.'},
-mr:{title:'फोटो फ्रेम',intro:'तुमच्या मस्तानीचा किंवा सेल्फी फोटो काढा. आम्ही खत्री बंधू फ्रेम लावतो, तुम्ही पोस्ट करा.',pick:'फोटो काढा किंवा निवडा',again:'फोटो बदला',share:'Instagram वर शेअर करा',tip:'Instagram मध्ये @khatribandhu_susroad मेन्शन स्टिकर लावा, म्हणजे आम्ही तुमची स्टोरी रीशेअर करू शकू.',hint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका.'},
-hi:{title:'फोटो फ्रेम',intro:'अपनी मस्तानी या सेल्फी की फोटो लें। हम खत्री बंधू फ्रेम लगाते हैं, आप पोस्ट करें।',pick:'फोटो लें या चुनें',again:'फोटो बदलें',share:'Instagram पर शेयर करें',tip:'Instagram में @khatribandhu_susroad मेंशन स्टिकर लगाएं, ताकि हम आपकी स्टोरी रीशेयर कर सकें।',hint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें।'}
+en:{title:'Photo frame',intro:'Snap your Mastani or a selfie. We add the Khatri Bandhu frame, you post it.',pick:'Take or choose a photo',again:'Change photo',share:'Share to Instagram',tip:'Tapping Share copies @khatribandhu_susroad. In Instagram, add the Mention sticker and paste it, so we can reshare you.',copied:'Handle copied. Paste it in the Mention sticker.',hint:'Long-press the picture to save it, then post it to your story.'},
+mr:{title:'फोटो फ्रेम',intro:'तुमच्या मस्तानीचा किंवा सेल्फी फोटो काढा. आम्ही खत्री बंधू फ्रेम लावतो, तुम्ही पोस्ट करा.',pick:'फोटो काढा किंवा निवडा',again:'फोटो बदला',share:'Instagram वर शेअर करा',tip:'शेअर टॅप केल्यावर @khatribandhu_susroad कॉपी होतं. Instagram मध्ये Mention स्टिकर लावून पेस्ट करा, म्हणजे आम्ही तुमची स्टोरी रीशेअर करू शकू.',copied:'हँडल कॉपी झालं. Mention स्टिकरमध्ये पेस्ट करा.',hint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका.'},
+hi:{title:'फोटो फ्रेम',intro:'अपनी मस्तानी या सेल्फी की फोटो लें। हम खत्री बंधू फ्रेम लगाते हैं, आप पोस्ट करें।',pick:'फोटो लें या चुनें',again:'फोटो बदलें',share:'Instagram पर शेयर करें',tip:'शेयर टैप करने पर @khatribandhu_susroad कॉपी हो जाता है। Instagram में Mention स्टिकर लगाकर पेस्ट करें, ताकि हम आपकी स्टोरी रीशेयर कर सकें।',copied:'हैंडल कॉपी हो गया। Mention स्टिकर में पेस्ट करें।',hint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें।'}
 };
 let fCv=null;
 function renderFrame(){ const p=P[lang]; document.querySelectorAll('[data-p]').forEach(e=>e.textContent=p[e.dataset.p]); if(fCv) $('#fPickTxt').textContent=p.again; }
@@ -401,9 +401,13 @@ function buildFrame(img){
 $('#fFile').addEventListener('change',e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return;
   const url=URL.createObjectURL(f), im=new Image();
   im.onload=()=>{ fCv=buildFrame(im); URL.revokeObjectURL(url); try{ $('#fOut').src=fCv.toDataURL('image/jpeg',0.9); }catch(x){}
-    $('#fOut').style.display='block'; $('#fAfter').style.display='block'; $('#fHint').style.display='none'; renderFrame(); };
+    $('#fOut').style.display='block'; $('#fAfter').style.display='block'; $('#fHint').style.display='none'; $('#fCopied').style.display='none'; renderFrame(); };
   im.onerror=()=>URL.revokeObjectURL(url); im.src=url; e.target.value=''; });
-$('#fShare').addEventListener('click',()=>{ if(!fCv) return; fCv.toBlob(async b=>{
+function copyHandle(){ const t='@khatribandhu_susroad'; let ok=false;
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>{},()=>{}); ok=true; } }catch(e){}
+  if(!ok){ try{ const h=document.createElement('textarea'); h.value=t; h.readOnly=true; h.style.cssText='position:fixed;top:0;left:-9999px;font-size:16px'; document.body.appendChild(h); h.select(); h.setSelectionRange(0,t.length); ok=document.execCommand('copy'); h.remove(); }catch(e){} }
+  return ok; }
+$('#fShare').addEventListener('click',()=>{ if(!fCv) return; if(copyHandle()) $('#fCopied').style.display='block'; fCv.toBlob(async b=>{
   try{ const f=new File([b],'khatri-bandhu-sus.jpg',{type:'image/jpeg'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(x){ if(x&&x.name==='AbortError') return; }
   $('#fHint').style.display='block'; },'image/jpeg',0.92); });
 function fbSync(){ const t=$('#fb').value.trim(), b=$('#fbBtn'); b.setAttribute('aria-disabled',t?'false':'true'); b.href=wa(X[lang].fbMsg+t); }
