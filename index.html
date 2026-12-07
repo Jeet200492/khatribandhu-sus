@@ -113,6 +113,22 @@ textarea{width:100%;min-height:130px;margin-top:6px;padding:12px;border-radius:1
       <button type="button" class="btn outline" id="gShare" style="display:none">Share my score</button><img id="gImg" alt="" style="display:none"><p class="note" id="gHint" style="display:none"></p></div></div>
 </section>
 
+<style>
+.f-pick{position:relative;overflow:hidden;margin-top:12px}
+.f-pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#fOut{display:none;width:70%;margin:14px auto 0;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#fAfter{display:none}
+</style>
+<section class="card" id="frameCard">
+  <h2 data-p="title">Photo frame</h2>
+  <p class="note" style="margin-top:4px" data-p="intro">Snap your Mastani or a selfie. We add the Khatri Bandhu frame, you post it.</p>
+  <label class="btn ig f-pick"><span id="fPickTxt" data-p="pick">Take or choose a photo</span><input type="file" id="fFile" accept="image/*"></label>
+  <img id="fOut" alt="">
+  <div id="fAfter"><button type="button" class="btn go" id="fShare" style="margin-top:12px" data-p="share">Share to Instagram</button>
+    <p class="note" data-p="tip">In Instagram, add the @khatribandhu_susroad mention sticker so we can reshare you.</p><p class="note" id="fHint" style="display:none;font-weight:700" data-p="hint"></p></div>
+</section>
+
+
 <section class="card">
   <h2 data-x="waTitle">Party packs and bulk orders</h2>
   <p class="note" style="margin-top:4px" data-x="waIntro">Birthdays, functions, office treats. Ask us on WhatsApp.</p>
@@ -320,6 +336,36 @@ $('#gShare').addEventListener('click',()=>{ const c=scoreCard(); c.toBlob(async 
   try{ $('#gImg').src=c.toDataURL('image/png'); $('#gImg').style.display='block'; $('#gHint').style.display='block'; }catch(e){} }); });
 cv.addEventListener('pointerdown',e=>{ e.preventDefault(); drop(); });
 document.addEventListener('keydown',e=>{ if(e.code==='Space'&&playing){ e.preventDefault(); drop(); } });
+const P={
+en:{title:'Photo frame',intro:'Snap your Mastani or a selfie. We add the Khatri Bandhu frame, you post it.',pick:'Take or choose a photo',again:'Change photo',share:'Share to Instagram',tip:'In Instagram, add the @khatribandhu_susroad mention sticker so we can reshare you.',hint:'Long-press the picture to save it, then post it to your story.'},
+mr:{title:'फोटो फ्रेम',intro:'तुमच्या मस्तानीचा किंवा सेल्फी फोटो काढा. आम्ही खत्री बंधू फ्रेम लावतो, तुम्ही पोस्ट करा.',pick:'फोटो काढा किंवा निवडा',again:'फोटो बदला',share:'Instagram वर शेअर करा',tip:'Instagram मध्ये @khatribandhu_susroad मेन्शन स्टिकर लावा, म्हणजे आम्ही तुमची स्टोरी रीशेअर करू शकू.',hint:'फोटोवर दाबून धरा आणि सेव्ह करा, मग स्टोरीवर टाका.'},
+hi:{title:'फोटो फ्रेम',intro:'अपनी मस्तानी या सेल्फी की फोटो लें। हम खत्री बंधू फ्रेम लगाते हैं, आप पोस्ट करें।',pick:'फोटो लें या चुनें',again:'फोटो बदलें',share:'Instagram पर शेयर करें',tip:'Instagram में @khatribandhu_susroad मेंशन स्टिकर लगाएं, ताकि हम आपकी स्टोरी रीशेयर कर सकें।',hint:'फोटो को दबाकर रखें और सेव करें, फिर स्टोरी पर डालें।'}
+};
+let fCv=null;
+function renderFrame(){ const p=P[lang]; document.querySelectorAll('[data-p]').forEach(e=>e.textContent=p[e.dataset.p]); if(fCv) $('#fPickTxt').textContent=p.again; }
+function buildFrame(img){
+  const c=document.createElement('canvas'), W=c.width=1080, H=c.height=1920, k=c.getContext('2d');
+  k.fillStyle='#3a2114'; k.fillRect(0,0,W,H);
+  const s=Math.max(W/img.width,H/img.height), w=img.width*s, h=img.height*s; k.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+  k.fillStyle='#3a2114'; k.beginPath(); k.moveTo(0,0); k.lineTo(W,0); k.lineTo(W,380); k.quadraticCurveTo(W/2,470,0,380); k.fill();
+  let g=k.createLinearGradient(0,H-560,0,H); g.addColorStop(0,'rgba(42,22,8,0)'); g.addColorStop(1,'rgba(42,22,8,.9)'); k.fillStyle=g; k.fillRect(0,H-560,W,560);
+  k.strokeStyle='#fff7ea'; k.lineWidth=10; k.beginPath(); k.roundRect(34,34,W-68,H-68,46); k.stroke();
+  k.strokeStyle='#f59e0b'; k.lineWidth=5; k.beginPath(); k.roundRect(54,54,W-108,H-108,34); k.stroke();
+  [['#f8b133',-70],['#f48fb1',0],['#9ccc65',70]].forEach(v=>{ k.fillStyle=v[0]; k.beginPath(); k.arc(W/2+v[1],150-(v[1]?0:34),44,0,7); k.fill(); });
+  k.textAlign='center'; k.fillStyle='#fff7ea'; k.font='800 96px system-ui,sans-serif'; k.fillText('KHATRI BANDHU',W/2,300);
+  k.fillStyle='#f8c56a'; k.font='600 42px system-ui,sans-serif'; k.fillText('Pot Ice Cream & Mastani · Sus Road, Pune',W/2,366);
+  k.fillStyle='#f59e0b'; k.beginPath(); k.roundRect(W/2-400,H-250,800,110,55); k.fill();
+  k.fillStyle='#2a1608'; k.font='800 56px system-ui,sans-serif'; k.fillText('@khatribandhu_susroad',W/2,H-176);
+  return c;
+}
+$('#fFile').addEventListener('change',e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return;
+  const url=URL.createObjectURL(f), im=new Image();
+  im.onload=()=>{ fCv=buildFrame(im); URL.revokeObjectURL(url); try{ $('#fOut').src=fCv.toDataURL('image/jpeg',0.9); }catch(x){}
+    $('#fOut').style.display='block'; $('#fAfter').style.display='block'; $('#fHint').style.display='none'; renderFrame(); };
+  im.onerror=()=>URL.revokeObjectURL(url); im.src=url; e.target.value=''; });
+$('#fShare').addEventListener('click',()=>{ if(!fCv) return; fCv.toBlob(async b=>{
+  try{ const f=new File([b],'khatri-bandhu-sus.jpg',{type:'image/jpeg'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(x){ if(x&&x.name==='AbortError') return; }
+  $('#fHint').style.display='block'; },'image/jpeg',0.92); });
 function fbSync(){ const t=$('#fb').value.trim(), b=$('#fbBtn'); b.setAttribute('aria-disabled',t?'false':'true'); b.href=wa(X[lang].fbMsg+t); }
 function renderExtra(){
   const x=X[lang];
@@ -329,7 +375,7 @@ function renderExtra(){
   $('#zBtn').href=ORDER.zomato; $('#zBtn').style.display=ORDER.zomato?'block':'none';
   $('#sBtn').href=ORDER.swiggy; $('#sBtn').style.display=ORDER.swiggy?'block':'none';
   $('#orderCard').style.display=(ORDER.zomato||ORDER.swiggy)?'block':'none';
-  renderGame();
+  renderGame(); renderFrame();
 }
 $('#fb').addEventListener('input',fbSync);
 document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',renderExtra));
